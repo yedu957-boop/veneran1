@@ -372,21 +372,40 @@ const _defaultSourceListUrl =
     "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/index.json";
 
 /// Default repositories used to discover comic sources.
+/// Every repository is reachable from mainland China (jsDelivr first, with
+/// raw.githubusercontent.com as a fallback mirror).
 /// Returns a fresh growable list every call, so callers may mutate it freely.
 List<Map<String, dynamic>> defaultSourceRepositories() => [
   {
     "name": "Official",
     "url":
         "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/index.json",
+    "mirrors": [
+      "https://raw.githubusercontent.com/venera-app/venera-configs/main/index.json",
+      "https://ghproxy.net/https://raw.githubusercontent.com/venera-app/venera-configs/main/index.json",
+    ],
   },
   {
     "name": "EZvenera",
     "url":
         "https://cdn.jsdelivr.net/gh/WEP-56/EZvenera-config@main/index.json",
+    "mirrors": [
+      "https://raw.githubusercontent.com/WEP-56/EZvenera-config/main/index.json",
+    ],
   },
   {
     "name": "venera-manga-sources",
     "url":
-        "https://raw.githubusercontent.com/zhimouzhou/venera-manga-sources/main/index.json",
+        "https://cdn.jsdelivr.net/gh/zhimouzhou/venera-manga-sources@main/index.json",
+    "mirrors": [
+      "https://raw.githubusercontent.com/zhimouzhou/venera-manga-sources/main/index.json",
+    ],
+  },
+  {
+    "name": "venera-jm",
+    "url": "https://cdn.jsdelivr.net/gh/BB-CHICKEN/venera-jm@main/index.json",
+    "mirrors": [
+      "https://raw.githubusercontent.com/BB-CHICKEN/venera-jm/main/index.json",
+    ],
   },
 ];

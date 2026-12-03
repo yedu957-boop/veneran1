@@ -74,63 +74,84 @@ class ComicSourcePage extends StatelessWidget {
       return 0;
     }
     var dio = AppDio();
-    var urls = <String>[];
+    var repoCandidates = <List<String>>[];
+
+    List<String> expandCandidates(dynamic e) {
+      var candidates = <String>[];
+      void collect(dynamic v) {
+        var u = v?.toString().trim() ?? "";
+        if (u.isNotEmpty && !candidates.contains(u)) {
+          candidates.add(u);
+        }
+      }
+
+      if (e is Map) {
+        collect(e["url"]);
+        var mirrors = e["mirrors"];
+        if (mirrors is List) {
+          for (var m in mirrors) {
+            collect(m);
+          }
+        }
+      } else {
+        collect(e);
+      }
+      return candidates;
+    }
+
     var raw = appdata.settings['comicSourceRepositories'];
     if (raw is List) {
       for (var e in raw) {
-        if (e is Map) {
-          var u = e["url"]?.toString().trim() ?? "";
-          if (u.isNotEmpty && !urls.contains(u)) {
-            urls.add(u);
-          }
-        } else if (e is String) {
-          var u = e.trim();
-          if (u.isNotEmpty && !urls.contains(u)) {
-            urls.add(u);
-          }
+        var candidates = expandCandidates(e);
+        if (candidates.isNotEmpty) {
+          repoCandidates.add(candidates);
         }
       }
     }
-    if (urls.isEmpty) {
-      var legacy = appdata.settings['comicSourceListUrl']?.toString() ?? "";
+    if (repoCandidates.isEmpty) {
+      var legacy =
+          appdata.settings['comicSourceListUrl']?.toString().trim() ?? "";
       if (legacy.isNotEmpty) {
-        urls.add(legacy);
+        repoCandidates.add([legacy]);
       }
       for (var e in defaultSourceRepositories()) {
-        var u = e["url"]!.toString();
-        if (!urls.contains(u)) {
-          urls.add(u);
+        var candidates = expandCandidates(e);
+        if (candidates.isNotEmpty) {
+          repoCandidates.add(candidates);
         }
       }
     }
     var versions = <String, String>{};
-    for (var url in urls) {
-      try {
-        var res = await dio.get<String>(
-          url,
-          options: Options(
-            responseType: ResponseType.plain,
-            headers: {"cache-time": "no"},
-          ),
-        );
-        if (res.statusCode != 200) {
-          continue;
-        }
-        var list = jsonDecode(res.data!);
-        if (list is! List) {
-          continue;
-        }
-        for (var source in list) {
-          if (source is! Map) {
+    for (var candidates in repoCandidates) {
+      for (var url in candidates) {
+        try {
+          var res = await dio.get<String>(
+            url,
+            options: Options(
+              responseType: ResponseType.plain,
+              headers: {"cache-time": "no"},
+            ),
+          );
+          if (res.statusCode != 200) {
             continue;
           }
-          var key = source['key']?.toString();
-          if (key != null && key.isNotEmpty && !versions.containsKey(key)) {
-            versions[key] = source['version']?.toString() ?? "";
+          var list = jsonDecode(res.data!);
+          if (list is! List) {
+            continue;
           }
+          for (var source in list) {
+            if (source is! Map) {
+              continue;
+            }
+            var key = source['key']?.toString();
+            if (key != null && key.isNotEmpty && !versions.containsKey(key)) {
+              versions[key] = source['version']?.toString() ?? "";
+            }
+          }
+          break;
+        } catch (e, s) {
+          Log.error("Check comic source update", "$e\n$s");
         }
-      } catch (e, s) {
-        Log.error("Check comic source update", "$e\n$s");
       }
     }
     if (versions.isEmpty) {
@@ -382,12 +403,30 @@ class _BodyState extends State<_Body> {
 }
 
 class _RepoEntry {
-  _RepoEntry(this.name, this.url);
+  _RepoEntry(this.name, this.url, [this.mirrors = const []]);
 
   final String name;
   final String url;
+  final List<String> mirrors;
 
-  Map<String, dynamic> toJson() => {"name": name, "url": url};
+  Map<String, dynamic> toJson() {
+    var json = <String, dynamic>{"name": name, "url": url};
+    if (mirrors.isNotEmpty) {
+      json["mirrors"] = mirrors;
+    }
+    return json;
+  }
+
+  /// Primary url first, then every mirror.
+  List<String> get candidates {
+    var result = <String>[url];
+    for (var m in mirrors) {
+      if (m.isNotEmpty && !result.contains(m)) {
+        result.add(m);
+      }
+    }
+    return result;
+  }
 
   static _RepoEntry? fromJson(dynamic e) {
     if (e is Map) {
@@ -396,7 +435,17 @@ class _RepoEntry {
         return null;
       }
       var name = e["name"]?.toString().trim() ?? "";
-      return _RepoEntry(name.isEmpty ? url : name, url);
+      var mirrors = <String>[];
+      var rawMirrors = e["mirrors"];
+      if (rawMirrors is List) {
+        for (var m in rawMirrors) {
+          var mirror = m?.toString().trim() ?? "";
+          if (mirror.isNotEmpty && mirror != url && !mirrors.contains(mirror)) {
+            mirrors.add(mirror);
+          }
+        }
+      }
+      return _RepoEntry(name.isEmpty ? url : name, url, mirrors);
     }
     if (e is String) {
       var url = e.trim();
@@ -422,6 +471,7 @@ class _ComicSourceListState extends State<_ComicSourceList> {
   List<_RepoEntry> repos = [];
   List<Map<String, dynamic>>? entries;
   bool loading = true;
+  List<String> failedRepos = [];
 
   @override
   void initState() {
@@ -444,7 +494,10 @@ class _ComicSourceListState extends State<_ComicSourceList> {
     if (result.isEmpty) {
       var legacy = appdata.settings['comicSourceListUrl']?.toString() ?? "";
       for (var e in defaultSourceRepositories()) {
-        result.add(_RepoEntry(e["name"]!, e["url"]!));
+        var repo = _RepoEntry.fromJson(e);
+        if (repo != null) {
+          result.add(repo);
+        }
       }
       if (legacy.isNotEmpty && !result.any((x) => x.url == legacy)) {
         result.insert(0, _RepoEntry(legacy, legacy));
@@ -475,48 +528,86 @@ class _ComicSourceListState extends State<_ComicSourceList> {
       entries = null;
     });
     var dio = AppDio();
-    var merged = <Map<String, dynamic>>[];
-    var seen = <String>{};
+    var merged = <String, Map<String, dynamic>>{};
+    var failed = <String>[];
     for (var repo in repos) {
-      try {
-        var res = await dio.get<String>(
-          repo.url,
-          options: Options(
-            responseType: ResponseType.plain,
-            headers: {"cache-time": "no"},
-          ),
-        );
-        if (res.statusCode != 200) {
-          continue;
-        }
-        var data = jsonDecode(res.data!);
-        if (data is! List) {
-          continue;
-        }
-        for (var item in data) {
-          if (item is! Map) {
+      var loaded = false;
+      for (var url in repo.candidates) {
+        try {
+          var res = await dio.get<String>(
+            url,
+            options: Options(
+              responseType: ResponseType.plain,
+              headers: {"cache-time": "no"},
+            ),
+          );
+          if (res.statusCode != 200) {
             continue;
           }
-          var map = Map<String, dynamic>.from(item);
-          var key = map["key"]?.toString() ?? map["fileName"]?.toString() ?? "";
-          if (key.isEmpty || !seen.add(key)) {
+          var data = jsonDecode(res.data!);
+          if (data is! List) {
             continue;
           }
-          map["_repoName"] = repo.name;
-          map["_repoUrl"] = repo.url;
-          merged.add(map);
+          for (var item in data) {
+            if (item is! Map) {
+              continue;
+            }
+            var map = Map<String, dynamic>.from(item);
+            var key =
+                map["key"]?.toString() ?? map["fileName"]?.toString() ?? "";
+            if (key.isEmpty) {
+              continue;
+            }
+            map["_repoName"] = repo.name;
+            map["_repoUrl"] = repo.url;
+            var old = merged[key];
+            if (old == null ||
+                _versionHigher(
+                  map["version"]?.toString() ?? "",
+                  old["version"]?.toString() ?? "",
+                )) {
+              merged[key] = map;
+            }
+          }
+          loaded = true;
+          break;
+        } catch (e, s) {
+          Log.error("Load comic source repository", "$e\n$s");
         }
-      } catch (e, s) {
-        Log.error("Load comic source repository", "$e\n$s");
+      }
+      if (!loaded) {
+        failed.add(repo.name);
       }
     }
     if (!mounted) {
       return;
     }
     setState(() {
-      entries = merged;
+      entries = merged.values.toList();
+      failedRepos = failed;
       loading = false;
     });
+  }
+
+  static bool _versionHigher(String a, String b) {
+    if (a == b) {
+      return false;
+    }
+    var pa = a.split(".");
+    var pb = b.split(".");
+    var len = pa.length > pb.length ? pa.length : pb.length;
+    for (var i = 0; i < len; i++) {
+      var x = i < pa.length
+          ? int.tryParse(pa[i].replaceAll(RegExp(r"\D"), "")) ?? 0
+          : 0;
+      var y = i < pb.length
+          ? int.tryParse(pb[i].replaceAll(RegExp(r"\D"), "")) ?? 0
+          : 0;
+      if (x != y) {
+        return x > y;
+      }
+    }
+    return a.length > b.length;
   }
 
   Future<void> _addRepo() async {
@@ -590,6 +681,39 @@ class _ComicSourceListState extends State<_ComicSourceList> {
       children: [
         _buildRepoCard(),
         ...repos.map(_buildRepoRow),
+        if (!loading && failedRepos.isNotEmpty)
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: const EdgeInsets.only(left: 12, top: 4, bottom: 4),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.errorContainer,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.warning_amber_rounded,
+                  size: 20,
+                  color: Theme.of(context).colorScheme.onErrorContainer,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    "${"Some repositories failed to load".tl}: ${failedRepos.join(", ")}",
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Theme.of(context).colorScheme.onErrorContainer,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  onPressed: _loadAll,
+                  color: Theme.of(context).colorScheme.onErrorContainer,
+                  icon: const Icon(Icons.refresh, size: 18),
+                ),
+              ],
+            ),
+          ),
         if (loading)
           Center(
             child: CircularProgressIndicator(
