@@ -1,298 +1,1640 @@
 [
-  {
-    "name": "拷贝漫画",
-    "fileName": "copy_manga.js",
-    "key": "copy_manga",
-    "version": "1.4.3",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/copy_manga.js"
-  },
-  {
-    "name": "拷贝漫画(多账号)",
-    "fileName": "copy_manga_multi_accounts.js",
-    "key": "copy_manga_multi_accounts",
-    "version": "1.4.1",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/copy_manga_multi_accounts.js"
-  },
-  {
-    "name": "Komiic",
-    "fileName": "komiic.js",
-    "key": "Komiic",
-    "version": "1.0.3",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/komiic.js"
-  },
-  {
-    "name": "包子漫画",
-    "fileName": "baozi.js",
-    "key": "baozi",
-    "version": "1.1.6",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/baozi.js"
-  },
-  {
-    "name": "Picacg",
-    "fileName": "picacg.js",
-    "key": "picacg",
-    "version": "1.0.6",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/picacg.js"
-  },
-  {
-    "name": "nhentai",
-    "fileName": "nhentai.js",
-    "key": "nhentai",
-    "version": "1.1.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/nhentai.js"
-  },
-  {
-    "name": "紳士漫畫",
-    "fileName": "wnacg.js",
-    "key": "wnacg",
-    "version": "1.0.6",
-    "description": "紳士漫畫漫畫源, 不能使用時請嘗試更換URL",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/wnacg.js"
-  },
-  {
-    "name": "ehentai",
-    "fileName": "ehentai.js",
-    "key": "ehentai",
-    "version": "1.1.8",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/ehentai.js"
-  },
-  {
-    "name": "禁漫天堂",
-    "fileName": "jm.js",
-    "key": "jm",
-    "version": "1.4.0",
-    "description": "禁漫天堂漫畫源, 不能使用時請嘗試切換分流",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/jm.js"
-  },
-  {
-    "name": "MangaDex",
-    "fileName": "manga_dex.js",
-    "key": "manga_dex",
-    "version": "1.2.0",
-    "description": "Forum login and comments are supported.",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/manga_dex.js"
-  },
-  {
-    "name": "爱看漫",
-    "fileName": "ikmmh.js",
-    "key": "ikmmh",
-    "version": "1.0.6",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/ikmmh.js"
-  },
-  {
-    "name": "少年ジャンプ＋",
-    "fileName": "shonen_jump_plus.js",
-    "key": "shonen_jump_plus",
-    "version": "1.1.1",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/shonen_jump_plus.js"
-  },
-  {
-    "name": "hitomi.la",
-    "fileName": "hitomi.js",
-    "key": "hitomi",
-    "version": "1.1.2",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/hitomi.js"
-  },
-  {
-    "name": "comick",
-    "fileName": "comick.js",
-    "key": "comick",
-    "version": "1.2.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/comick.js"
-  },
-  {
-    "name": "优酷漫画",
-    "fileName": "ykmh.js",
-    "key": "ykmh",
-    "version": "1.0.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/ykmh.js"
-  },
-  {
-    "name": "再漫画",
-    "fileName": "zaimanhua.js",
-    "key": "zaimanhua",
-    "version": "1.0.2",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/zaimanhua.js"
-  },
-  {
-    "name": "漫画柜",
-    "fileName": "manhuagui.js",
-    "key": "ManHuaGui",
-    "version": "1.2.1",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/manhuagui.js"
-  },
-  {
-    "name": "漫蛙吧",
-    "fileName": "manwaba.js",
-    "key": "manwaba",
-    "version": "1.0.2",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/manwaba.js"
-  },
-  {
-    "name": "Lanraragi",
-    "fileName": "lanraragi.js",
-    "key": "lanraragi",
-    "version": "1.1.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/lanraragi.js"
-  },
-  {
-    "name": "Komga",
-    "fileName": "komga.js",
-    "key": "komga",
-    "version": "1.0.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/komga.js"
-  },
-  {
-    "name": "カドコミ",
-    "fileName": "comic_walker.js",
-    "key": "comic_walker",
-    "version": "1.0.1",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/comic_walker.js"
-  },
-  {
-    "name": "漫画1234",
-    "fileName": "mh1234.js",
-    "key": "mh1234",
-    "version": "1.0.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/mh1234.js"
-  },
-  {
-    "name": "CCC追漫台",
-    "fileName": "ccc.js",
-    "key": "ccc",
-    "version": "1.0.1",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/ccc.js"
-  },
-  {
-    "name": "GoDa漫画",
-    "fileName": "goda.js",
-    "key": "goda",
-    "version": "1.2.1",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/goda.js"
-  },
-  {
-    "name": "18漫画",
-    "fileName": "mh18.js",
-    "key": "mh18",
-    "version": "1.0.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/mh18.js"
-  },
-  {
-    "name": "漫小肆",
-    "fileName": "mxs.js",
-    "key": "mxs",
-    "version": "1.0.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/mxs.js"
-  },
-  {
-    "name": "漫画人",
-    "fileName": "manhuaren.js",
-    "key": "manhuaren",
-    "version": "1.0.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/manhuaren.js"
-  },
-  {
-    "name": "H-Comic",
-    "fileName": "hcomic.js",
-    "key": "hcomic",
-    "version": "1.0.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/hcomic.js"
-  },
-  {
-    "name": "jcomic.net",
-    "fileName": "jcomic.js",
-    "key": "jcomic",
-    "version": "1.0.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/jcomic.js"
-  },
-  {
-    "name": "热辣漫画",
-    "fileName": "hot_manga.js",
-    "key": "hot_manga",
-    "version": "1.0.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/hot_manga.js"
-  },
-  {
-    "name": "Kavita",
-    "fileName": "kavita.js",
-    "key": "kavita",
-    "version": "1.0.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/kavita.js"
-  },
-  {
-    "name": "嗨皮漫画",
-    "fileName": "happy.js",
-    "key": "happy",
-    "version": "1.0.0",
-    "description": "中国大陆及日韩IP无法访问，遇到403可以尝试切换其他地区网络",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/happy.js"
-  },
-  {
-    "name": "MYCOMIC",
-    "fileName": "mycomic.js",
-    "key": "mycomic",
-    "version": "1.1.0",
-    "description": "mycomic.com漫画源, 遇到Cloudflare验证请在源设置中登录",
-    "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/mycomic.js"
-  },
-  {
-    "name": "MangaPlus",
-    "fileName": "manga_plus.js",
-    "key": "mangaplus",
-    "version": "1.0.0",
-    "description": "",
-    "url": "https://cdn.jsdelivr.net/gh/WEP-56/EZvenera-config@main/manga_plus.js"
-  },
-  {
-    "name": "动漫屋",
-    "fileName": "sources/dm5.js",
-    "key": "dm5",
-    "version": "0.2.0",
-    "description": "已适配 DM5 系移动端：搜索、详情、章节、packed JS 图片解析。",
-    "url": "https://cdn.jsdelivr.net/gh/zhimouzhou/venera-manga-sources@main/sources/dm5.js"
-  },
-  {
-    "name": "极速漫画",
-    "fileName": "sources/one_kkk.js",
-    "key": "one_kkk",
-    "version": "0.2.0",
-    "description": "已适配 1kkk/DM5 系移动端：搜索、详情、章节、packed JS 图片解析。",
-    "url": "https://cdn.jsdelivr.net/gh/zhimouzhou/venera-manga-sources@main/sources/one_kkk.js"
-  },
-  {
-    "name": "野蛮漫画",
-    "fileName": "sources/yemancomic.js",
-    "key": "yemancomic",
-    "version": "0.1.2",
-    "description": "野蛮漫画 yemancomic.com，修复阅读图片 API 分页，避免每话只显示 10 页。",
-    "url": "https://cdn.jsdelivr.net/gh/zhimouzhou/venera-manga-sources@main/sources/yemancomic.js"
-  }
+ {
+  "name": "古风漫画",
+  "fileName": "gfmh.js",
+  "key": "GfmhApp",
+  "version": "1.3.0",
+  "description": "列表与详情返回数据",
+  "url": "https://cdn.jsdelivr.net/gh/handahao666-boop/venera_comic_source@a59bdea5b75b00f3770c2b831ef830aac05cc67e/gfmh.js"
+ },
+ {
+  "name": "Komiic",
+  "fileName": "Komiic.js",
+  "key": "Komiic",
+  "version": "1.8.3",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/Komiic.js"
+ },
+ {
+  "name": "漫画柜",
+  "fileName": "manhuagui.js",
+  "key": "ManHuaGui",
+  "version": "1.2.3",
+  "description": "官方版本，增加漫画详情页链接复制，支持链接解析跳转，漫画柜已禁止香港、日本ip",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/manhuagui.js"
+ },
+ {
+  "name": "ACG456",
+  "fileName": "acg456.js",
+  "key": "acg456",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/acg456.js"
+ },
+ {
+  "name": "ACGN漫画",
+  "fileName": "acgncc.js",
+  "key": "acgncc",
+  "version": "1.5.0",
+  "description": "非个人自制，修复问题已至可用，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/acgncc.js"
+ },
+ {
+  "name": "爱漫岛",
+  "fileName": "aiman.js",
+  "key": "aiman",
+  "version": "2.3.6",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/aiman.js"
+ },
+ {
+  "name": "A漫",
+  "fileName": "aman8.js",
+  "key": "aman8",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/aman8.js"
+ },
+ {
+  "name": "AO3 同人图文",
+  "fileName": "ao3.js",
+  "key": "ao3",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/hgnbh/sw@main/ao3.js"
+ },
+ {
+  "name": "百合会",
+  "fileName": "baihehui.js",
+  "key": "baihehui",
+  "version": "1.0.2",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/baihehui.js"
+ },
+ {
+  "name": "百年漫画",
+  "fileName": "bainianmh.js",
+  "key": "bainianmh",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/bainianmh.js"
+ },
+ {
+  "name": "巴卡漫画",
+  "fileName": "sources/bakamh.js",
+  "key": "bakamh",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/Magentadots/venera-configs@main/sources/bakamh.js"
+ },
+ {
+  "name": "香蕉漫画",
+  "fileName": "banana.js",
+  "key": "banana",
+  "version": "1.0.4",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/banana.js"
+ },
+ {
+  "name": "包子漫画",
+  "fileName": "baozi.js",
+  "key": "baozi",
+  "version": "1.2.6",
+  "description": "官方版本，增加新的图片链接，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/baozi.js"
+ },
+ {
+  "name": "《崩坏3》IP站",
+  "fileName": "bh3.js",
+  "key": "bh3",
+  "version": "1.0.2",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/bh3.js"
+ },
+ {
+  "name": "哔哩漫画",
+  "fileName": "bilimanga.js",
+  "key": "bilimanga",
+  "version": "2.4.7",
+  "description": "非个人自制，修复搜索功能，因部分venera软件不支持avif图片格式，所以增加了解析功能，需要根据说明安装对应软件跟插件，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/bilimanga.js"
+ },
+ {
+  "name": "哔哩轻小说",
+  "fileName": "bilinovel.js",
+  "key": "bilinovel",
+  "version": "1.2.0",
+  "description": "个人自制，轻小说源（需下载字库后转换成图片，故无法即时调整字体排版，可在漫画源设置内调整，根据具体情况需要科学上网才可下载字库），支持分类页和发现页，支持链接解析跳转，支持漫画详情页链接复制",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/bilinovel.js"
+ },
+ {
+  "name": "香香腐宅",
+  "fileName": "https://cdn.jsdelivr.net/gh/Nakami003/Fujyoshi-VeneraNext@main/boylove.js",
+  "key": "boylove",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/Nakami003/Fujyoshi-VeneraNext@main/boylove.js"
+ },
+ {
+  "name": "布卡漫画",
+  "fileName": "bukamh.js",
+  "key": "bukamh",
+  "version": "1.2.9",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/bukamh.js"
+ },
+ {
+  "name": "CartoonMad",
+  "fileName": "cartoonmad.js",
+  "key": "cartoonmad",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/cartoonmad.js"
+ },
+ {
+  "name": "CCC追漫台",
+  "fileName": "ccc.js",
+  "key": "ccc",
+  "version": "1.0.9",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/ccc.js"
+ },
+ {
+  "name": "吹雪漫画",
+  "fileName": "chuixuemh.js",
+  "key": "chuixuemh",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/chuixuemh.js"
+ },
+ {
+  "name": "吹妖漫画",
+  "fileName": "chuiyao.js",
+  "key": "chuiyao",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/chuiyao.js"
+ },
+ {
+  "name": "Colamanga",
+  "fileName": "colamanga.js",
+  "key": "colamanga",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/colamanga.js"
+ },
+ {
+  "name": "カドコミ",
+  "fileName": "comic_walker.js",
+  "key": "comic_walker",
+  "version": "1.3.2",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/comic_walker.js"
+ },
+ {
+  "name": "無限動漫",
+  "fileName": "comicabc.js",
+  "key": "comicabc",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/comicabc.js"
+ },
+ {
+  "name": "Comic Fury 中文",
+  "fileName": "comicfury.js",
+  "key": "comicfury",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/comicfury.js"
+ },
+ {
+  "name": "comick",
+  "fileName": "comick.js",
+  "key": "comick",
+  "version": "1.3.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/comick.js"
+ },
+ {
+  "name": "拷贝漫画",
+  "fileName": "copy_manga.js",
+  "key": "copy_manga",
+  "version": "2.4.0",
+  "description": "多账号登录优化（仅支持多收藏夹），支持自填写api和预置api，支持测速，优化功能触发后的反馈，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/copy_manga.js"
+ },
+ {
+  "name": "拷贝漫画(多账号)",
+  "fileName": "sources/copy_manga_multi_accounts.js",
+  "key": "copy_manga_multi_accounts",
+  "version": "1.4.2",
+  "url": "https://cdn.jsdelivr.net/gh/Magentadots/venera-configs@main/sources/copy_manga_multi_accounts.js"
+ },
+ {
+  "name": "CosplayTele",
+  "fileName": "cosplaytele.js",
+  "key": "cosplaytele",
+  "version": "1.0.4",
+  "description": "CosplayTele 图片集源，单页下滑加载，网页解析，支持分类、搜索、热词与分级筛选及热门推荐",
+  "url": "https://cdn.jsdelivr.net/gh/maplessovo/venera-configs@main/cosplaytele.js"
+ },
+ {
+  "name": "CxC",
+  "fileName": "cxc.js",
+  "key": "cxc",
+  "version": "1.0.4",
+  "description": "非个人自制，可看小说（需下载字库后转换成图片，故无法即时调整字体排版，可在漫画源设置内调整，根据具体情况需要科学上网才可下载字库），增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/cxc.js"
+ },
+ {
+  "name": "次元漫画",
+  "fileName": "cycomic.js",
+  "key": "cycomic",
+  "version": "1.0.3",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/cycomic.js"
+ },
+ {
+  "name": "大魔兔",
+  "fileName": "damotu.js",
+  "key": "damotu",
+  "version": "0.7.1",
+  "description": "非个人自制，增加漫画详情页链接复制，支持链接解析跳转，部分漫画图床失效",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/damotu.js"
+ },
+ {
+  "name": "大树漫画",
+  "fileName": "dashumanhua.js",
+  "key": "dashumanhua",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/dashumanhua.js"
+ },
+ {
+  "name": "顶漫画",
+  "fileName": "dingmanhua.js",
+  "key": "dingmanhua",
+  "version": "1.8.2",
+  "description": "非个人自制，修复问题已至可用，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/dingmanhua.js"
+ },
+ {
+  "name": "动漫屋",
+  "fileName": "dm5.js",
+  "key": "dm5",
+  "version": "7.0.3",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/dm5.js"
+ },
+ {
+  "name": "动漫之家",
+  "fileName": "dmzj.js",
+  "key": "dmzj",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/dmzj.js"
+ },
+ {
+  "name": "漫畫狗",
+  "fileName": "dogemanga.js",
+  "key": "dogemanga",
+  "version": "1.2.0",
+  "description": "漫畫狗 dogemanga.com（503 时自动切同作品另一条目）",
+  "url": "https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/dogemanga.js"
+ },
+ {
+  "name": "咚漫",
+  "fileName": "dongman.js",
+  "key": "dongman",
+  "version": "1.0.8",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/dongman.js"
+ },
+ {
+  "name": "动漫啦",
+  "fileName": "dongman_la.js",
+  "key": "dongman_la",
+  "version": "1.0.6",
+  "description": "非个人自制，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/dongman_la.js"
+ },
+ {
+  "name": "动漫啦",
+  "fileName": "dongmanla.js",
+  "key": "dongmanla",
+  "version": "1.0.4",
+  "url": "https://yelongyue197-svg.github.io/venera-sources/dongmanla.js"
+ },
+ {
+  "name": "咚漫",
+  "fileName": "dongmanmanhua.js",
+  "key": "dongmanmanhua",
+  "version": "1.0.6",
+  "description": "列表与详情返回数据",
+  "url": "https://cdn.jsdelivr.net/gh/handahao666-boop/venera_comic_source@a59bdea5b75b00f3770c2b831ef830aac05cc67e/dongmanmanhua.js"
+ },
+ {
+  "name": "读漫屋",
+  "fileName": "dumanwu.js",
+  "key": "dumanwu",
+  "version": "17.0.0",
+  "description": "非个人自制，修复问题已至可用，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/dumanwu.js"
+ },
+ {
+  "name": "读漫屋",
+  "fileName": "dumanwuorg.js",
+  "key": "dumanwuorg",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/dumanwuorg.js"
+ },
+ {
+  "name": "巴卡漫画（Inkveil预加载版）",
+  "fileName": "bakamh_preload.js",
+  "key": "dxmsk_bakamh_preload",
+  "version": "0.2.1",
+  "description": "目录在书库每页3本预加载，详情同步读缓存。H对照设备正常；本版真实图片阅读仍待设备验证。",
+  "url": "https://cdn.jsdelivr.net/gh/dxmsk/Venera-Sources@main/bakamh_preload.js"
+ },
+ {
+  "name": "E-Hentai（自建反代）",
+  "fileName": "ehentai.js",
+  "key": "ehentai",
+  "version": "1.2.2",
+  "url": "https://cdn.jsdelivr.net/gh/wnzmb/venera-configs-wujiajun@main/ehentai.js"
+ },
+ {
+  "name": "喜漫漫画",
+  "fileName": "favcomic.js",
+  "key": "favcomic",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/favcomic.js"
+ },
+ {
+  "name": "飞雪漫画",
+  "fileName": "feixuemh.js",
+  "key": "feixuemh",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/feixuemh.js"
+ },
+ {
+  "name": "飞翔漫画",
+  "fileName": "ffppt.js",
+  "key": "ffppt",
+  "version": "1.1.1",
+  "description": "非个人自制，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/ffppt.js"
+ },
+ {
+  "name": "FMH漫画",
+  "fileName": "fmh.js",
+  "key": "fmh",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/fmh.js"
+ },
+ {
+  "name": "GamerSky",
+  "fileName": "gamersky.js",
+  "key": "gamersky",
+  "version": "1.1.0",
+  "description": "非个人自制，修复问题已至可用，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/gamersky.js"
+ },
+ {
+  "name": "古风漫画",
+  "fileName": "gfmh.js",
+  "key": "gfmh",
+  "version": "1.3.1",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/gfmh.js"
+ },
+ {
+  "name": "GlobalComix 中文",
+  "fileName": "globalcomix.js",
+  "key": "globalcomix",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/globalcomix.js"
+ },
+ {
+  "name": "GoDa漫画",
+  "fileName": "goda.js",
+  "key": "goda",
+  "version": "1.2.4",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/goda.js"
+ },
+ {
+  "name": "GravureGalaxy",
+  "fileName": "gravuregalaxy.js",
+  "key": "gravuregalaxy",
+  "version": "2.0.1",
+  "description": "个人移植，ai真好用（",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/gravuregalaxy.js"
+ },
+ {
+  "name": "瓜子漫画",
+  "fileName": "guazimanhua.js",
+  "key": "guazimanhua",
+  "version": "1.0.4",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/guazimanhua.js"
+ },
+ {
+  "name": "桂露莉漫画",
+  "fileName": "guiluoli.js",
+  "key": "guiluoli",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/guiluoli.js"
+ },
+ {
+  "name": "国漫网",
+  "fileName": "guomanwang.js",
+  "key": "guomanwang",
+  "version": "2.2.0",
+  "description": "非个人自制，修复问题已至可用，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/guomanwang.js"
+ },
+ {
+  "name": "花火漫画",
+  "fileName": "hanabi.js",
+  "key": "hanabi",
+  "version": "1.0.0",
+  "description": "花火漫画 web.hanabimanga.com",
+  "url": "https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/hanabi.js"
+ },
+ {
+  "name": "花火漫画",
+  "fileName": "hanabimanga.js",
+  "key": "hanabimanga",
+  "version": "1.0.0",
+  "description": "作者：星眠",
+  "url": "https://cdn.jsdelivr.net/gh/xiaoxingmian/venera-configs@main/hanabimanga.js"
+ },
+ {
+  "name": "韩话吧",
+  "fileName": "hanhuaba.js",
+  "key": "hanhuaba",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/hanhuaba.js"
+ },
+ {
+  "name": "好多漫画",
+  "fileName": "haoduoman.js",
+  "key": "haoduoman",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/haoduoman.js"
+ },
+ {
+  "name": "好看漫画",
+  "fileName": "haokan_txt.js",
+  "key": "haokan_txt",
+  "version": "1.0.4",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/haokan_txt.js"
+ },
+ {
+  "name": "嗨皮漫画",
+  "fileName": "sources/happy.js",
+  "key": "happy",
+  "version": "1.0.1",
+  "description": "中国大陆及日韩IP无法访问，遇到403可以尝试切换其他地区网络",
+  "url": "https://cdn.jsdelivr.net/gh/Magentadots/venera-configs@main/sources/happy.js"
+ },
+ {
+  "name": "H-Comic",
+  "fileName": "sources/hcomic.js",
+  "key": "hcomic",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/Magentadots/venera-configs@main/sources/hcomic.js"
+ },
+ {
+  "name": "HentaiFox 系列",
+  "fileName": "hentaifox.js",
+  "key": "hentaifox",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/hgnbh/sw@main/hentaifox.js"
+ },
+ {
+  "name": "HentaiRead（自建反代）",
+  "fileName": "hentairead.js",
+  "key": "hentairead",
+  "version": "1.2.0",
+  "url": "https://cdn.jsdelivr.net/gh/wnzmb/venera-configs-wujiajun@main/hentairead.js"
+ },
+ {
+  "name": "HHXXEE",
+  "fileName": "hhxxee.js",
+  "key": "hhxxee",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/hhxxee.js"
+ },
+ {
+  "name": "嬉皮漫畫",
+  "fileName": "hipmh.js",
+  "key": "hipmh",
+  "version": "1.0.6",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/hipmh.js"
+ },
+ {
+  "name": "hitomi.la",
+  "fileName": "hitomi.js",
+  "key": "hitomi",
+  "version": "1.2.3",
+  "description": "作者：Souitou-iop",
+  "url": "https://cdn.jsdelivr.net/gh/xiaoxingmian/venera-configs@main/hitomi.js"
+ },
+ {
+  "name": "热辣漫画",
+  "fileName": "hot_manga.js",
+  "key": "hot_manga",
+  "version": "1.1.0",
+  "description": "自动从可用 API 域名池中挑选最快域名；发现页支持主题 / 排序 / 榜单",
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/saber1008611/venera-configs/main/hot_manga.js"
+ },
+ {
+  "name": "花咔漫画",
+  "fileName": "https://cdn.jsdelivr.net/gh/Nakami003/Fujyoshi-VeneraNext@main/huaka.js",
+  "key": "huaka",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/Nakami003/Fujyoshi-VeneraNext@main/huaka.js"
+ },
+ {
+  "name": "花咔漫畫",
+  "fileName": "huakacomic.js",
+  "key": "huakacomic",
+  "version": "1.0.0",
+  "description": "作者：星眠,不能直连",
+  "url": "https://cdn.jsdelivr.net/gh/xiaoxingmian/venera-configs@main/huakacomic.js"
+ },
+ {
+  "name": "爱看漫",
+  "fileName": "ikmmh.js",
+  "key": "ikmmh",
+  "version": "3.0.2",
+  "description": "非个人自制，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/ikmmh.js"
+ },
+ {
+  "name": "爱看漫",
+  "fileName": "ikmmh_v2.js",
+  "key": "ikmmh_v2",
+  "version": "3.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/333135/venera-comic-sources@main/ikmmh_v2.js"
+ },
+ {
+  "name": "IMHentai（直连）",
+  "fileName": "imhentai.js",
+  "key": "imhentai",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/wnzmb/venera-configs-wujiajun@main/imhentai.js"
+ },
+ {
+  "name": "爱飒漫画",
+  "fileName": "isamanhua.js",
+  "key": "isamanhua",
+  "version": "1.1.4",
+  "description": "非个人自制，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/isamanhua.js"
+ },
+ {
+  "name": "jcomic.net",
+  "fileName": "jcomic.js",
+  "key": "jcomic",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/jcomic.js"
+ },
+ {
+  "name": "街拍团",
+  "fileName": "jiepaituan.js",
+  "key": "jiepaituan",
+  "version": "1.0.3",
+  "description": "个人移植，ai真好用（",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/jiepaituan.js"
+ },
+ {
+  "name": "极速漫画",
+  "fileName": "jisumanhua.js",
+  "key": "jisumanhua",
+  "version": "1.0.0",
+  "description": "由 Keiyoushi 的 Mihon 扩展转换为 Venera 漫画源",
+  "url": "https://cdn.jsdelivr.net/gh/333135/venera-comic-sources@main/jisumanhua.js"
+ },
+ {
+  "name": "禁漫天堂",
+  "fileName": "recode-jm.js",
+  "key": "jm",
+  "version": "1.9.4",
+  "description": "v1.9.4 更新内容：\n- 修复：签到接口 daily_chk 成功返回数组时被误判为失败，现兼容数组响应并正确提示「签到成功」\n- 修复：收藏夹加载捕获到 Login expired 时不再吞错，重新抛出让框架自动重登重试\n- 稳定性：登录过期错误由「登录已过期」统一改为「Login expired」，与框架约定的异常标识一致\n- 稳定性：post 增加 _allowNonString 参数，允许非字符串响应直接返回，避免有效数据被误判为无效数据",
+  "url": "https://github.com/BB-CHICKEN/venera-jm/releases/latest/download/recode-jm.js"
+ },
+ {
+  "name": "禁漫天堂X",
+  "fileName": "jmx.js",
+  "key": "jmx",
+  "version": "2.1.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/jmx.js"
+ },
+ {
+  "name": "JPM1234",
+  "fileName": "jpm1234.js",
+  "key": "jpm1234",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/jpm1234.js"
+ },
+ {
+  "name": "看漫画",
+  "fileName": "kanman.js",
+  "key": "kanman",
+  "version": "2.2.7",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/kanman.js"
+ },
+ {
+  "name": "Kavita",
+  "fileName": "kavita.js",
+  "key": "kavita",
+  "version": "1.1.0",
+  "url": "https://cdn.jsdelivr.net/gh/tanye2333/venera-sources@refs/heads/main/kavita.js"
+ },
+ {
+  "name": "KL漫画",
+  "fileName": "klmanga.js",
+  "key": "klmanga",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/klmanga.js"
+ },
+ {
+  "name": "Komga",
+  "fileName": "sources/komga.js",
+  "key": "komga",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/Magentadots/venera-configs@main/sources/komga.js"
+ },
+ {
+  "name": "Komiic",
+  "fileName": "komiic.js",
+  "key": "komiic",
+  "version": "1.0.0",
+  "description": "GraphQL 接口；封面跟随线路改写；发现页与分类页支持排序 / 类型筛选",
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/saber1008611/venera-configs/main/komiic.js"
+ },
+ {
+  "name": "快看漫画",
+  "fileName": "kuaikanmanhua.js",
+  "key": "kuaikanmanhua",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/kuaikanmanhua.js"
+ },
+ {
+  "name": "来漫画（分流）",
+  "fileName": "laimanhua_split.js",
+  "key": "laimanhua_split",
+  "version": "1.2.2",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/laimanhua_split.js"
+ },
+ {
+  "name": "Lanraragi",
+  "fileName": "lanraragi.js",
+  "key": "lanraragi",
+  "version": "1.3.1",
+  "description": "官方版本，增加漫画详情页链接复制，支持链接解析跳转，修复搜索400问题",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/lanraragi.js"
+ },
+ {
+  "name": "六漫画",
+  "fileName": "liumanhua.js",
+  "key": "liumanhua",
+  "version": "1.1.1",
+  "description": "六漫画 m.liumanhua.com（WebView 登录）",
+  "url": "https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/liumanhua.js"
+ },
+ {
+  "name": "栗子漫画",
+  "fileName": "lizimh.js",
+  "key": "lizimh",
+  "version": "1.2.5",
+  "description": "非个人自制，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/lizimh.js"
+ },
+ {
+  "name": "LOFTER 同人图文",
+  "fileName": "lofter.js",
+  "key": "lofter",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/hgnbh/sw@main/lofter.js"
+ },
+ {
+  "name": "漫本",
+  "fileName": "manben.js",
+  "key": "manben",
+  "version": "1.1.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/manben.js"
+ },
+ {
+  "name": "MANGA18FX",
+  "fileName": "m18.js",
+  "key": "manga18fx",
+  "version": "1.0.4",
+  "description": "MANGA18FX (manga18fx.com) 漫画源：最近更新 + 热度榜探索、23 项题材与榜单分类、关键词搜索、全量章节目录与正文大图",
+  "url": "https://cdn.jsdelivr.net/gh/wxcdxmn/venera-sources@main/m18.js"
+ },
+ {
+  "name": "51漫画",
+  "fileName": "manga51.js",
+  "key": "manga51",
+  "version": "1.3.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/manga51.js"
+ },
+ {
+  "name": "MangaDex",
+  "fileName": "manga_dex.js",
+  "key": "manga_dex",
+  "version": "1.9.9",
+  "description": "非个人自制，仅修复翻译问题，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/manga_dex.js"
+ },
+ {
+  "name": "Mangabz",
+  "fileName": "mangabz.js",
+  "key": "mangabz",
+  "version": "1.0.3",
+  "description": "非个人自制，修复漫画详情页报错问题，修复漫画不显示图片的问题（漫画一直不显示），修复发现页缺少内容的问题，新增分类页，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/mangabz.js"
+ },
+ {
+  "name": "MangaRaw",
+  "fileName": "mangaraw.js",
+  "key": "mangaraw",
+  "version": "1.0.0",
+  "description": "非个人自制，修复问题已至可用，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/mangaraw.js"
+ },
+ {
+  "name": "MangaRead",
+  "fileName": "mangaread.js",
+  "key": "mangaread",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/mangaread.js"
+ },
+ {
+  "name": "漫画DB",
+  "fileName": "manhuadb.js",
+  "key": "manhuadb",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/manhuadb.js"
+ },
+ {
+  "name": "G站漫畫",
+  "fileName": "manhuafree.js",
+  "key": "manhuafree",
+  "version": "1.0.3",
+  "url": "https://cdn.jsdelivr.net/gh/yemaoziben/venera-sources@main/manhuafree.js"
+ },
+ {
+  "name": "漫画柜",
+  "fileName": "manhuagui.js",
+  "key": "manhuagui",
+  "version": "1.2.2",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/manhuagui.js"
+ },
+ {
+  "name": "漫画柜繁体",
+  "fileName": "manhuaguitw.js",
+  "key": "manhuaguitw",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/manhuaguitw.js"
+ },
+ {
+  "name": "漫画皮",
+  "fileName": "manhuapi.js",
+  "key": "manhuapi",
+  "version": "1.4.2",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/manhuapi.js"
+ },
+ {
+  "name": "漫画人",
+  "fileName": "manhuaren.js",
+  "key": "manhuaren",
+  "version": "2.0.1",
+  "description": "官方版本，删除发现页无效的查看更多按键，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/manhuaren.js"
+ },
+ {
+  "name": "漫画社",
+  "fileName": "manhuashe.js",
+  "key": "manhuashe",
+  "version": "1.0.2",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/manhuashe.js"
+ },
+ {
+  "name": "漫画社",
+  "fileName": "manhuashe311.js",
+  "key": "manhuashe311",
+  "version": "1.2.1",
+  "description": "漫画社 www.311s.com（WebView 登录）",
+  "url": "https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/manhuashe311.js"
+ },
+ {
+  "name": "漫画台",
+  "fileName": "manhuatai.js",
+  "key": "manhuatai",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/manhuatai.js"
+ },
+ {
+  "name": "香蕉漫画",
+  "fileName": "sources/manhuauo.js",
+  "key": "manhuauo_banana_v2",
+  "version": "1.0.4",
+  "url": "https://cdn.jsdelivr.net/gh/Magentadots/venera-configs@main/sources/manhuauo.js"
+ },
+ {
+  "name": "漫画屋",
+  "fileName": "manhuawu.js",
+  "key": "manhuawu",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/manhuawu.js"
+ },
+ {
+  "name": "漫画鱼",
+  "fileName": "manhuayu.js",
+  "key": "manhuayu",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/manhuayu.js"
+ },
+ {
+  "name": "漫蛙",
+  "fileName": "manwa.js",
+  "key": "manwa",
+  "version": "1.1.6",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/manwa.js"
+ },
+ {
+  "name": "漫蛙·新版站点",
+  "fileName": "sources/manwa-web-v2-0.1.0.js",
+  "key": "manwa_web_v2",
+  "version": "0.1.0",
+  "description": "已实测列表、详情和公开章节的前两页",
+  "url": "https://cdn.jsdelivr.net/gh/Aezir/venera-sources@main/sources/manwa-web-v2-0.1.0.js"
+ },
+ {
+  "name": "漫蛙吧",
+  "fileName": "sources/manwaba.js",
+  "key": "manwaba",
+  "version": "1.1.4",
+  "url": "https://cdn.jsdelivr.net/gh/Magentadots/venera-configs@main/sources/manwaba.js"
+ },
+ {
+  "name": "漫蛙漫画",
+  "fileName": "manwame.js",
+  "key": "manwame",
+  "version": "2.0.0",
+  "description": "漫蛙漫画 多镜像 manwa*.cc（图片 AES-256 解密）",
+  "url": "https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/manwame.js"
+ },
+ {
+  "name": "漫网",
+  "fileName": "manwang.js",
+  "key": "manwang",
+  "version": "1.3.4",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/manwang.js"
+ },
+ {
+  "name": "漫网",
+  "fileName": "manwang_fixed_v120.js",
+  "key": "manwang_fixed_v120",
+  "version": "1.2.0",
+  "url": "https://cdn.jsdelivr.net/gh/hgnbh/sw@main/manwang_fixed_v120.js"
+ },
+ {
+  "name": "美图乐",
+  "fileName": "meitula.js",
+  "key": "meitula",
+  "version": "1.0.8",
+  "description": "个人移植，ai真好用（",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/meitula.js"
+ },
+ {
+  "name": "Mengteen",
+  "fileName": "mengteen.js",
+  "key": "mengteen",
+  "version": "1.0.0",
+  "description": "个人移植，ai真好用（",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/mengteen.js"
+ },
+ {
+  "name": "漫画Manga",
+  "fileName": "mh03.js",
+  "key": "mh03",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/hgnbh/sw@main/mh03.js"
+ },
+ {
+  "name": "漫画1234",
+  "fileName": "mh1234.js",
+  "key": "mh1234",
+  "version": "2.0.2",
+  "url": "https://cdn.jsdelivr.net/gh/maplessovo/venera-configs@main/mh1234.js"
+ },
+ {
+  "name": "漫画160",
+  "fileName": "mh160.js",
+  "key": "mh160",
+  "version": "1.2.0",
+  "description": "漫画160 m.mh160mh.com",
+  "url": "https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/mh160.js"
+ },
+ {
+  "name": "18漫画",
+  "fileName": "sources/mh18.js",
+  "key": "mh18",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/Magentadots/venera-configs@main/sources/mh18.js"
+ },
+ {
+  "name": "36漫画",
+  "fileName": "mh36.js",
+  "key": "mh36",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/mh36.js"
+ },
+ {
+  "name": "360漫画",
+  "fileName": "mh360.js",
+  "key": "mh360",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/mh360.js"
+ },
+ {
+  "name": "4399漫画网",
+  "fileName": "mh4399.js",
+  "key": "mh4399",
+  "version": "1.0.5",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/mh4399.js"
+ },
+ {
+  "name": "522漫画",
+  "fileName": "mh522.js",
+  "key": "mh522",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/mh522.js"
+ },
+ {
+  "name": "MH57",
+  "fileName": "mh57.js",
+  "key": "mh57",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/mh57.js"
+ },
+ {
+  "name": "90漫画",
+  "fileName": "90mh.js",
+  "key": "mh90",
+  "version": "0.3.9",
+  "description": "非个人自制，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/90mh.js"
+ },
+ {
+  "name": "92漫画",
+  "fileName": "92mh.js",
+  "key": "mh92",
+  "version": "2.3.0",
+  "description": "非个人自制，修复问题已至可用，独家修护图片显示问题，原网站漫画看不了的情况下本漫画源可以正常观看，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/92mh.js"
+ },
+ {
+  "name": "漫画看",
+  "fileName": "mhkan.js",
+  "key": "mhkan",
+  "version": "1.1.7",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/mhkan.js"
+ },
+ {
+  "name": "妙趣漫画",
+  "fileName": "miaoqu.js",
+  "key": "miaoqu",
+  "version": "1.0.8",
+  "url": "https://yelongyue197-svg.github.io/venera-sources/miaoqu.js"
+ },
+ {
+  "name": "妙趣漫画",
+  "fileName": "miaoqumh.js",
+  "key": "miaoqumh",
+  "version": "1.0.1",
+  "description": "妙趣漫画 m.miaoqumh.org",
+  "url": "https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/miaoqumh.js"
+ },
+ {
+  "name": "咪咕动漫",
+  "fileName": "migudm.js",
+  "key": "migudm",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/migudm.js"
+ },
+ {
+  "name": "米卡插画",
+  "fileName": "mikagogo.js",
+  "key": "mikagogo",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/mikagogo.js"
+ },
+ {
+  "name": "漫客栈",
+  "fileName": "mkzhan.js",
+  "key": "mkzhan",
+  "version": "1.2.0",
+  "description": "国漫站 comic.mkzhan.com，搜索/分类/详情/目录/章节图片接口均已实测",
+  "url": "https://cdn.jsdelivr.net/gh/xswlsbhhh/venera-comic-sources@main/mkzhan.js"
+ },
+ {
+  "name": "MOJOIN",
+  "fileName": "mojoin.js",
+  "key": "mojoin",
+  "version": "1.0.8",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/mojoin.js"
+ },
+ {
+  "name": "MOJOIN",
+  "fileName": "mojoin_fixed_v107.js",
+  "key": "mojoin_v2",
+  "version": "1.0.7",
+  "description": "列表与详情返回数据",
+  "url": "https://cdn.jsdelivr.net/gh/handahao666-boop/venera_comic_source@a59bdea5b75b00f3770c2b831ef830aac05cc67e/mojoin_fixed_v107.js"
+ },
+ {
+  "name": "momon:GA",
+  "fileName": "momon.js",
+  "key": "momon_ga",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/ChopDream/venera-source-hub@main/momon.js"
+ },
+ {
+  "name": "梦游漫画",
+  "fileName": "mumumh.js",
+  "key": "mumumh",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/mumumh.js"
+ },
+ {
+  "name": "MX趣",
+  "fileName": "mxqf.js",
+  "key": "mxqf",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/mxqf.js"
+ },
+ {
+  "name": "漫小肆",
+  "fileName": "mxs.js",
+  "key": "mxs",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/hgnbh/sw@main/mxs.js"
+ },
+ {
+  "name": "MYCOMIC",
+  "fileName": "sources/mycomic.js",
+  "key": "mycomic",
+  "version": "1.1.2",
+  "description": "mycomic.com漫画源, 遇到Cloudflare验证请在源设置中登录",
+  "url": "https://cdn.jsdelivr.net/gh/Magentadots/venera-configs@main/sources/mycomic.js"
+ },
+ {
+  "name": "NamiComi 中文",
+  "fileName": "namicomi.js",
+  "key": "namicomi",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/namicomi.js"
+ },
+ {
+  "name": "nhentai",
+  "fileName": "nhentai.js",
+  "key": "nhentai",
+  "version": "1.3.0",
+  "url": "https://cdn.jsdelivr.net/gh/tanye2333/venera-sources@refs/heads/main/nhentai.js"
+ },
+ {
+  "name": "鸟鸟韩漫",
+  "fileName": "nnhm.js",
+  "key": "nnhm",
+  "version": "1.3.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/nnhm.js"
+ },
+ {
+  "name": "NonHentai",
+  "fileName": "nonhentai.js",
+  "key": "nonhentai",
+  "version": "1.4.0",
+  "description": "官方版本，ehentai只显示Non-H分区内容的版本，增加分类页漫画类型分类标签",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/nonhentai.js"
+ },
+ {
+  "name": "Non禁天堂",
+  "fileName": "nonjm.js",
+  "key": "nonjm",
+  "version": "1.9.6",
+  "description": "二改，禁漫天堂只显示非h内容的版本，增加漫画详情页链接复制，分享链接可手动修改域名",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/nonjm.js"
+ },
+ {
+  "name": "轻小说机翻机器人",
+  "fileName": "novelia.js",
+  "key": "novelia",
+  "version": "1.1.4",
+  "description": "个人自制，轻小说源（需下载字库后转换成图片，故无法即时调整字体排版，可在漫画源设置内调整，根据具体情况需要科学上网才可下载字库），支持评论，支持网络收藏夹，支持txt和epub下载，支持分类页和发现页，支持链接解析跳转，支持漫画详情页链接复制",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/novelia.js"
+ },
+ {
+  "name": "NoyManga",
+  "fileName": "noymanga.js",
+  "key": "noymanga",
+  "version": "1.1.6",
+  "description": "非个人自制，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/noymanga.js"
+ },
+ {
+  "name": "极速漫画",
+  "fileName": "one_kkk.js",
+  "key": "one_kkk",
+  "version": "2.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/one_kkk.js"
+ },
+ {
+  "name": "Cosplay联盟",
+  "fileName": "cosplaylm.js",
+  "key": "pandadiu",
+  "version": "1.2.3",
+  "description": "个人移植，ai真好用（",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/cosplaylm.js"
+ },
+ {
+  "name": "包子 · 个人测试源",
+  "fileName": "sources/baozi.js",
+  "key": "personal_baozi",
+  "version": "0.1.0-alpha.3",
+  "description": "预览版：兼容更多作品目录布局；支持搜索、目录及同章分页图片，使用前阅读仓库NOTICE.md。",
+  "url": "https://cdn.jsdelivr.net/gh/hp5588/venera-sources@main/sources/baozi.js"
+ },
+ {
+  "name": "拷贝 · 个人测试源",
+  "fileName": "sources/copy.js",
+  "key": "personal_copy",
+  "version": "0.1.0-alpha.2",
+  "description": "预览版：匿名协议、搜索和目录分页；随机客户端标识会发送给源站，详见NOTICE.md。",
+  "url": "https://cdn.jsdelivr.net/gh/hp5588/venera-sources@main/sources/copy.js"
+ },
+ {
+  "name": "漫蛙 · 个人测试源",
+  "fileName": "sources/manwame.js",
+  "key": "personal_manwame_normal",
+  "version": "0.1.0-alpha.2",
+  "description": "预览版：站点搜索、列表分页及章节阅读；部分封面线路留空，详见NOTICE.md。",
+  "url": "https://cdn.jsdelivr.net/gh/hp5588/venera-sources@main/sources/manwame.js"
+ },
+ {
+  "name": "Picacg",
+  "fileName": "picacg.js",
+  "key": "picacg",
+  "version": "1.0.13",
+  "url": "https://cdn.jsdelivr.net/gh/yuxuanmian/venera-configs@yxm/picacg.js"
+ },
+ {
+  "name": "哔咔漫画",
+  "fileName": "picacomic.js",
+  "key": "picacomic",
+  "version": "1.0.1",
+  "description": "走 go2778 线路，需要登录；封面和章节图统一走 go2778 镜像，避免 storage-b.picacomic.com 污染导致详情页封面消失；发现页支持排序 / 类型 / 榜单 / 只看收藏",
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/saber1008611/venera-configs/main/picacomic.js"
+ },
+ {
+  "name": "Pixiv",
+  "fileName": "pixiv.js",
+  "key": "pixiv",
+  "version": "1.9.6",
+  "description": "支持账号密码、网页、token登录，可屏蔽r18、r18g、ai内容，支持链接解析跳转，已支持多账号，增加系列连载，增加服务端 AI/R18 设置，增加推荐画师缓存，暂时无法攻破直连问题",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/pixiv.js"
+ },
+ {
+  "name": "Project Gutenberg",
+  "fileName": "gutenberg.js",
+  "key": "project_gutenberg",
+  "version": "5.0.0",
+  "description": "个人移植，跟cxc一样可以在线阅读电子书（需下载字库后转换成图片，故无法即时调整字体排版，可在漫画源设置内调整，根据具体情况需要科学上网才可下载字库），同时的话可以以epub或者txt的形式下载书籍。ai真好用（",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/gutenberg.js"
+ },
+ {
+  "name": "扑飞漫画",
+  "fileName": "pufeimh.js",
+  "key": "pufeimh",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/pufeimh.js"
+ },
+ {
+  "name": "奇漫屋",
+  "fileName": "qimanwu.js",
+  "key": "qimanwu",
+  "version": "1.0.1",
+  "description": "奇漫屋 m.qimanwu.app",
+  "url": "https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/qimanwu.js"
+ },
+ {
+  "name": "奇妙漫画",
+  "fileName": "qimiaomh.js",
+  "key": "qimiaomh",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/qimiaomh.js"
+ },
+ {
+  "name": "腾讯动漫（正版）",
+  "fileName": "qq_comic_official.js",
+  "key": "qq_comic_official",
+  "version": "2.1.0",
+  "description": "非个人自制，支持账号登录，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/qq_comic_official.js"
+ },
+ {
+  "name": "腾讯动漫（正版）",
+  "fileName": "tencent_comic_official.js",
+  "key": "qq_comic_official_v1",
+  "version": "1.0.3",
+  "description": "列表与详情返回数据",
+  "url": "https://cdn.jsdelivr.net/gh/handahao666-boop/venera_comic_source@a59bdea5b75b00f3770c2b831ef830aac05cc67e/tencent_comic_official.js"
+ },
+ {
+  "name": "Rawkuma",
+  "fileName": "rawkuma.js",
+  "key": "rawkuma",
+  "version": "1.1.3",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/rawkuma.js"
+ },
+ {
+  "name": "熱辣漫畫",
+  "fileName": "relamanhua.js",
+  "key": "relamanhua",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/relamanhua.js"
+ },
+ {
+  "name": "热门漫画",
+  "fileName": "remenmanhua.js",
+  "key": "remenmanhua",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/remenmanhua.js"
+ },
+ {
+  "name": "Rou韩漫",
+  "fileName": "roumh.js",
+  "key": "roumh",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/roumh.js"
+ },
+ {
+  "name": "如漫画",
+  "fileName": "rumanhua.js",
+  "key": "rumanhua",
+  "version": "2.4.2",
+  "description": "非个人自制，增加访问地址和图片质量，修复阅读报错问题，修复搜索异常问题，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/rumanhua.js"
+ },
+ {
+  "name": "如漫画",
+  "fileName": "rumanhua_fixed_v16.js",
+  "key": "rumanhua_fixed_v15",
+  "version": "1.2.8",
+  "description": "列表与详情返回数据",
+  "url": "https://cdn.jsdelivr.net/gh/handahao666-boop/venera_comic_source@a59bdea5b75b00f3770c2b831ef830aac05cc67e/rumanhua_fixed_v16.js"
+ },
+ {
+  "name": "311漫画",
+  "fileName": "s311_com.js",
+  "key": "s311_com",
+  "version": "1.2.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/s311_com.js"
+ },
+ {
+  "name": "SF轻小说",
+  "fileName": "sfacg.js",
+  "key": "sfacg",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/sfacg.js"
+ },
+ {
+  "name": "SF漫画",
+  "fileName": "sfacg_manhua.js",
+  "key": "sfacg_manhua",
+  "version": "1.0.2",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/sfacg_manhua.js"
+ },
+ {
+  "name": "少年ジャンプ＋",
+  "fileName": "shonen_jump_plus.js",
+  "key": "shonen_jump_plus",
+  "version": "1.4.0",
+  "description": "经ai修复后功能可用，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/shonen_jump_plus.js"
+ },
+ {
+  "name": "思思漫画",
+  "fileName": "sisimanhua.js",
+  "key": "sisimanhua",
+  "version": "2.7.0",
+  "description": "非个人自制，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/sisimanhua.js"
+ },
+ {
+  "name": "六漫画",
+  "fileName": "sixmh.js",
+  "key": "sixmh",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/sixmh.js"
+ },
+ {
+  "name": "SoraRaw",
+  "fileName": "soraraw.js",
+  "key": "soraraw",
+  "version": "1.1.0",
+  "description": "非个人自制，修复问题已至可用，优化cf验证频率，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/soraraw.js"
+ },
+ {
+  "name": "搜动漫",
+  "fileName": "soudongman.js",
+  "key": "soudongman",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/soudongman.js"
+ },
+ {
+  "name": "漫画源07",
+  "fileName": "source_07.js",
+  "key": "source_07",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/137syh/venera-syh@main/source_07.js"
+ },
+ {
+  "name": "漫画源08",
+  "fileName": "",
+  "key": "source_08",
+  "version": "1.0.0",
+  "url": "https://ghfast.top/https://raw.githubusercontent.com/BB-CHICKEN/venera-jm.js/main/recode-jm.js"
+ },
+ {
+  "name": "漫画源09",
+  "fileName": "source_09.js",
+  "key": "source_09",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/137syh/venera-syh@main/source_09.js"
+ },
+ {
+  "name": "漫画源10",
+  "fileName": "source_10.js",
+  "key": "source_10",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/137syh/venera-syh@main/source_10.js"
+ },
+ {
+  "name": "漫画源聚合与全量导入器",
+  "fileName": "sources_hub.js",
+  "key": "sources_hub",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/Magentadots/venera-configs@main/sources_hub.js"
+ },
+ {
+  "name": "サンデーうぇぶり",
+  "fileName": "sunday_webry.js",
+  "key": "sunday_webry",
+  "version": "1.0.1",
+  "description": "非个人自制，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/sunday_webry.js"
+ },
+ {
+  "name": "腾讯动漫",
+  "fileName": "tencentcomics.js",
+  "key": "tencentcomics",
+  "version": "1.0.0",
+  "description": "作者：星眠",
+  "url": "https://cdn.jsdelivr.net/gh/xiaoxingmian/venera-configs@main/tencentcomics.js"
+ },
+ {
+  "name": "泰拉记事社",
+  "fileName": "terrahistoricus.js",
+  "key": "terrahistoricus",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/terrahistoricus.js"
+ },
+ {
+  "name": "测试源",
+  "fileName": "test.js",
+  "key": "test",
+  "version": "1.1.0",
+  "description": "用作更新提醒测试的测试源",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/test.js"
+ },
+ {
+  "name": "3Hentai（直连）",
+  "fileName": "3hentai.js",
+  "key": "threehentai",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/wnzmb/venera-configs-wujiajun@main/3hentai.js"
+ },
+ {
+  "name": "Toomics 玩漫（繁中）",
+  "fileName": "toomics.js",
+  "key": "toomics",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/toomics.js"
+ },
+ {
+  "name": "TOONTOP",
+  "fileName": "toontop.js",
+  "key": "toontop",
+  "version": "1.3.3",
+  "description": "TOONTOP (toontop.io) 漫画源：接口 + 网页 SSR 双通道，首页 7 区块、72 项题材筛选、全量章节目录",
+  "url": "https://cdn.jsdelivr.net/gh/wxcdxmn/venera-sources@main/toontop.js"
+ },
+ {
+  "name": "美图公社",
+  "fileName": "tooopen.js",
+  "key": "tooopen",
+  "version": "1.0.6",
+  "description": "个人移植，ai真好用（",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/tooopen.js"
+ },
+ {
+  "name": "天天看漫画",
+  "fileName": "ttkmh.js",
+  "key": "ttkmh",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/ttkmh.js"
+ },
+ {
+  "name": "图库漫画",
+  "fileName": "tuku_cc.js",
+  "key": "tuku_cc",
+  "version": "1.0.2",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/tuku_cc.js"
+ },
+ {
+  "name": "有妖气",
+  "fileName": "u17.js",
+  "key": "u17",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/u17.js"
+ },
+ {
+  "name": "源更新提醒",
+  "fileName": "update.js",
+  "key": "update_notice",
+  "version": "1.1.0",
+  "description": "防止遗漏漫画源更新而产生的漫画源，可以在打开软件之后几秒内以弹窗的形式提醒有什么漫画源需要更新，如果不喜欢可以在这个漫画源的设置里关掉，也可以不下载",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/update.js"
+ },
+ {
+  "name": "vomic",
+  "fileName": "vomic.js",
+  "key": "vomic",
+  "version": "1.2.2",
+  "description": "非个人自制，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/vomic.js"
+ },
+ {
+  "name": "vomic漫+",
+  "fileName": "vomicmh.js",
+  "key": "vomicmh",
+  "version": "1.1.2",
+  "description": "移植 Mihon 的 zh.vomicmh v1.4.4（Apache-2.0）；直连国内 API http://43.143.245.32/pics，无签名；登录 token 取自响应顶层；章节内容需要登录后读取",
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/saber1008611/venera-configs/main/vomicmh.js"
+ },
+ {
+  "name": "LINE WEBTOON",
+  "fileName": "webtoons_zh_hant.js",
+  "key": "webtoons_zh_hant",
+  "version": "1.0.1",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/webtoons_zh_hant.js"
+ },
+ {
+  "name": "WeebCentral",
+  "fileName": "weebcentral.js",
+  "key": "weebcentral",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/yelongyue197-svg/venera-sources@v1.1.0/weebcentral.js"
+ },
+ {
+  "name": "轻小说文库",
+  "fileName": "wenku8.js",
+  "key": "wenku8",
+  "version": "2.4.1",
+  "description": "个人自制，轻小说源（需下载字库后转换成图片，故无法即时调整字体排版，可在漫画源设置内调整，根据具体情况需要科学上网才可下载字库），支持签到，支持评论，支持网络收藏夹，支持切换站点，支持分类页和发现页，支持链接解析跳转，支持漫画详情页链接复制",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/wenku8.js"
+ },
+ {
+  "name": "W漫画",
+  "fileName": "wmanhua.js",
+  "key": "wmanhua",
+  "version": "1.0.4",
+  "description": "非个人自制，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/wmanhua.js"
+ },
+ {
+  "name": "紳士漫畫",
+  "fileName": "wnacg.js",
+  "key": "wnacg",
+  "version": "1.1.1",
+  "description": "需要 HTTP/3 才能访问（客户端已内置回退）；发现页支持排序 / 分类",
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/saber1008611/venera-configs/main/wnacg.js"
+ },
+ {
+  "name": "无限动漫",
+  "fileName": "wuxian.js",
+  "key": "wuxian",
+  "version": "1.2.0",
+  "description": "个人移植，修复加载问题，ai真好用（",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/wuxian.js"
+ },
+ {
+  "name": "仙漫网",
+  "fileName": "xianman123.js",
+  "key": "xianman123",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/xianman123.js"
+ },
+ {
+  "name": "Xiutaku",
+  "fileName": "xiutaku.js",
+  "key": "xiutaku",
+  "version": "1.1.0",
+  "description": "非个人自制，秀人网专区，分类页里的“人气模特”分区下首个tag“随机抽取”可从原站1800多个tag内随机抽取",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/xiutaku.js"
+ },
+ {
+  "name": "xkcd 中文",
+  "fileName": "xkcd.js",
+  "key": "xkcd",
+  "version": "1.0.2",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/xkcd.js"
+ },
+ {
+  "name": "X漫画",
+  "fileName": "xmanhua.js",
+  "key": "xmanhua",
+  "version": "1.8.1",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/xmanhua.js"
+ },
+ {
+  "name": "Yaimer",
+  "fileName": "yaimer.js",
+  "key": "yaimer",
+  "version": "1.0.0",
+  "description": "Yaimer bx.yaimer.com",
+  "url": "https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/yaimer.js"
+ },
+ {
+  "name": "yande.re",
+  "fileName": "yandere.js",
+  "key": "yandere",
+  "version": "5.0.0",
+  "description": "个人自制，支持账号密码、网页登录。支持评论，评论区可跳转被评论作品，支持网络收藏夹，支持收藏作品到网络收藏夹，支持分类搜索，支持非精确搜索，支持网页语言切换，可屏蔽s、q内容，支持分类页和发现页，支持链接解析跳转，支持漫画详情页链接复制",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/yandere.js"
+ },
+ {
+  "name": "野蛮漫画",
+  "fileName": "yemancomic.js",
+  "key": "yemancomic",
+  "version": "1.3.8",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/yemancomic.js"
+ },
+ {
+  "name": "一本漫画",
+  "fileName": "yibenmanhua.js",
+  "key": "yibenmanhua",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/yibenmanhua.js"
+ },
+ {
+  "name": "优酷漫画",
+  "fileName": "ykmh.js",
+  "key": "ykmh",
+  "version": "1.2.0",
+  "description": "非个人自制，删除发现页无效的查看更多按键，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/ykmh.js"
+ },
+ {
+  "name": "优动漫",
+  "fileName": "youdm.js",
+  "key": "youdm",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/youdm.js"
+ },
+ {
+  "name": "YY漫画",
+  "fileName": "yymanhua.js",
+  "key": "yymanhua",
+  "version": "1.0.1",
+  "description": "YY漫画 yymanhua.com",
+  "url": "https://cdn.jsdelivr.net/gh/NONO-ChisaKotegawa/venera-sources@main/yymanhua.js"
+ },
+ {
+  "name": "再漫画",
+  "fileName": "zaimanhua.js",
+  "key": "zaimanhua",
+  "version": "1.3.4",
+  "description": "官方版本，增加末尾章节评论功能，并修复评论重复和无法发送评论，以及发送评论后无法即时刷新的问题，细化签到，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/zaimanhua.js"
+ },
+ {
+  "name": "杂志迷",
+  "fileName": "zazhimi.js",
+  "key": "zazhimi",
+  "version": "1.0.2",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/zazhimi.js"
+ },
+ {
+  "name": "zero搬运网",
+  "fileName": "zero.js",
+  "key": "zerobyw",
+  "version": "1.3.0",
+  "description": "增加获取最新链接，增加分类页和发现页的翻页，增加漫画详情页链接复制，支持链接解析跳转",
+  "url": "https://cdn.jsdelivr.net/gh/LX7kM9/venera-configs@main/zero.js"
+ },
+ {
+  "name": "Zero搬运网",
+  "fileName": "zerobyw33.js",
+  "key": "zerobyw33",
+  "version": "1.2.2",
+  "description": "图片走主站 SNI + Host 头；请求失败自动重试并切换线路",
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/saber1008611/venera-configs/main/zerobyw33.js"
+ },
+ {
+  "name": "知音漫客",
+  "fileName": "zymk.js",
+  "key": "zymk",
+  "version": "1.0.0",
+  "url": "https://cdn.jsdelivr.net/gh/zmf678/venera-sources@main/zymk.js"
+ }
 ]
