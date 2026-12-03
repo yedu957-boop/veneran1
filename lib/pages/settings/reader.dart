@@ -83,6 +83,27 @@ class _ReaderSettingsState extends State<ReaderSettings> {
     widget.onChanged?.call("showChapterComments");
   }
 
+  Future<void> pickBackgroundImage() async {
+    var result = await selectFile(ext: ["jpg", "jpeg", "png", "webp"]);
+    if (result == null) {
+      return;
+    }
+    var ext = result.path.split(".").last.toLowerCase();
+    var target = File("${App.dataPath}/reader_background.$ext");
+    await File(result.path).copy(target.path);
+    appdata.settings["readerBackgroundPath"] = target.path;
+    appdata.saveData();
+    setState(() {});
+    widget.onChanged?.call("readerBackgroundPath");
+  }
+
+  void clearBackgroundImage() {
+    appdata.settings["readerBackgroundPath"] = "";
+    appdata.saveData();
+    setState(() {});
+    widget.onChanged?.call("readerBackgroundPath");
+  }
+
   @override
   Widget build(BuildContext context) {
     final comicId = widget.comicId;
@@ -191,6 +212,65 @@ class _ReaderSettingsState extends State<ReaderSettings> {
           comicSource: isEnabledSpecificSettings ? widget.comicSource : null,
           useDeviceSettings: useDeviceSpecificSettings,
         ).toSliver(),
+        SelectSetting(
+          title: "Reader background".tl,
+          settingKey: "readerThemePreset",
+          optionTranslation: {
+            "system": "Follow theme".tl,
+            "black": "OLED black".tl,
+            "sepia": "Sepia paper".tl,
+            "green": "Eye care green".tl,
+            "navy": "Deep navy".tl,
+          },
+          help:
+              "Changes the background color used by the reader only. Applies to every comic."
+                  .tl,
+          onChanged: () {
+            widget.onChanged?.call("readerThemePreset");
+          },
+        ).toSliver(),
+        ListTile(
+          title: Text("Background image".tl),
+          subtitle: Text(
+            (appdata.settings['readerBackgroundPath']?.toString() ?? "").isEmpty
+                ? "None".tl
+                : (appdata.settings['readerBackgroundPath']?.toString() ?? "")
+                    .split(Platform.pathSeparator)
+                    .last,
+          ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Button.icon(
+                icon: const Icon(Icons.image_outlined),
+                size: 20,
+                onPressed: pickBackgroundImage,
+              ),
+              Button.icon(
+                icon: const Icon(Icons.close),
+                size: 20,
+                onPressed: clearBackgroundImage,
+              ),
+            ],
+          ),
+        ).toSliver(),
+        SliverAnimatedVisibility(
+          visible:
+              (appdata.settings['readerBackgroundPath']?.toString() ?? "")
+                  .isNotEmpty,
+          child: SelectSetting(
+            title: "Background dimming".tl,
+            settingKey: "readerBackgroundDim",
+            optionTranslation: {
+              "0.2": "Light".tl,
+              "0.45": "Medium".tl,
+              "0.75": "Strong".tl,
+            },
+            onChanged: () {
+              widget.onChanged?.call("readerBackgroundDim");
+            },
+          ).toSliver(),
+        ),
         SelectSetting(
           title: "Reading mode".tl,
           settingKey: "readerMode",

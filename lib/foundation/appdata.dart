@@ -190,6 +190,9 @@ class Settings with ChangeNotifier {
     'defaultSearchTarget': null,
     'autoPageTurningInterval': 5, // in seconds
     'readerMode': 'galleryLeftToRight', // values of [ReaderMode]
+    'readerThemePreset': 'system', // see ReaderThemePresets
+    'readerBackgroundPath': '', // custom reader background image
+    'readerBackgroundDim': '0.45', // light, medium, strong
     'readerScreenPicNumberForLandscape': 1, // 1 - 5
     'readerScreenPicNumberForPortrait': 1, // 1 - 5
     'enableTapToTurnPages': true,
