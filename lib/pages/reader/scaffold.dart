@@ -691,6 +691,7 @@ class _ReaderScaffoldState extends State<_ReaderScaffold> {
         comicId: context.reader.cid,
         comicSource: context.reader.type.sourceKey,
         onChanged: (key) {
+          if (!mounted) return;
           if (key == "readerMode") {
             context.reader.mode = ReaderMode.fromKey(
               appdata.settings.getReaderSetting(

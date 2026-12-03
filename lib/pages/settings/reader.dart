@@ -269,7 +269,7 @@ class _ReaderSettingsState extends State<ReaderSettings> {
             onChanged: () {
               widget.onChanged?.call("readerBackgroundDim");
             },
-          ).toSliver(),
+          ),
         ),
         SelectSetting(
           title: "Reading mode".tl,
