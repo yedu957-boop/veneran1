@@ -3,6 +3,7 @@ import 'package:sliver_tools/sliver_tools.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:venera/components/components.dart';
 import 'package:venera/foundation/app.dart';
+import 'package:venera/foundation/appdata.dart';
 import 'package:venera/foundation/comic_source/comic_source.dart';
 import 'package:venera/foundation/consts.dart';
 import 'package:venera/foundation/favorites.dart';
@@ -32,11 +33,11 @@ class HomePage extends StatelessWidget {
       slivers: [
         SliverPadding(padding: EdgeInsets.only(top: context.padding.top)),
         const _SearchBar(),
+        const _ComicSourceWidget(),
         const _SyncDataWidget(),
         const _History(),
         const _Local(),
         const FollowUpdatesWidget(),
-        const _ComicSourceWidget(),
         const ImageFavorites(),
         SliverPadding(padding: EdgeInsets.only(top: context.padding.bottom)),
       ],
@@ -291,11 +292,27 @@ class _HistoryState extends State<_History> {
                       child: Text(count.toString(), style: ts.s12),
                     ),
                     const Spacer(),
+                    IconButton(
+                      tooltip: "Collapse".tl,
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon(
+                        appdata.settings['homeHistoryExpanded'] == false
+                            ? Icons.expand_more
+                            : Icons.expand_less,
+                      ),
+                      onPressed: () {
+                        appdata.settings['homeHistoryExpanded'] =
+                            appdata.settings['homeHistoryExpanded'] == false;
+                        appdata.saveData();
+                        setState(() {});
+                      },
+                    ),
                     const Icon(Icons.arrow_right),
                   ],
                 ),
               ).paddingHorizontal(16),
-              if (history.isNotEmpty)
+              if (history.isNotEmpty &&
+                  appdata.settings['homeHistoryExpanded'] != false)
                 SizedBox(
                   height: 136,
                   child: ListView.builder(
@@ -401,11 +418,27 @@ class _LocalState extends State<_Local> {
                       child: Text(count.toString(), style: ts.s12),
                     ),
                     const Spacer(),
+                    IconButton(
+                      tooltip: "Collapse".tl,
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon(
+                        appdata.settings['homeLocalExpanded'] == false
+                            ? Icons.expand_more
+                            : Icons.expand_less,
+                      ),
+                      onPressed: () {
+                        appdata.settings['homeLocalExpanded'] =
+                            appdata.settings['homeLocalExpanded'] == false;
+                        appdata.saveData();
+                        setState(() {});
+                      },
+                    ),
                     const Icon(Icons.arrow_right),
                   ],
                 ),
               ).paddingHorizontal(16),
-              if (local.isNotEmpty)
+              if (local.isNotEmpty &&
+                  appdata.settings['homeLocalExpanded'] != false)
                 SizedBox(
                   height: 136,
                   child: ListView.builder(

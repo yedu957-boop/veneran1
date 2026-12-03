@@ -193,6 +193,11 @@ class Settings with ChangeNotifier {
     'readerThemePreset': 'system', // see ReaderThemePresets
     'readerBackgroundPath': '', // custom reader background image
     'readerBackgroundDim': '0.45', // light, medium, strong
+    'appBackgroundPath': '', // custom app wide background image
+    'appBackgroundDim': '0.45', // darkness over the app background
+    'appBackgroundBlur': '0', // gaussian blur sigma
+    'homeHistoryExpanded': true, // collapse history section in home page
+    'homeLocalExpanded': true, // collapse local section in home page
     'readerScreenPicNumberForLandscape': 1, // 1 - 5
     'readerScreenPicNumberForPortrait': 1, // 1 - 5
     'enableTapToTurnPages': true,

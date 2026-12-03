@@ -13,6 +13,7 @@ import 'package:window_manager/window_manager.dart';
 import 'components/components.dart';
 import 'components/window_frame.dart';
 import 'foundation/app.dart';
+import 'foundation/app_background.dart';
 import 'foundation/appdata.dart';
 import 'headless.dart';
 import 'init.dart';
@@ -278,9 +279,21 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 ),
               );
             }
+            var content = widget;
+            if (hasAppBackground()) {
+              content = Theme(
+                data: Theme.of(context).copyWith(
+                  scaffoldBackgroundColor: Colors.transparent,
+                ),
+                child: content,
+              );
+              content = AppBackground(child: content);
+            }
             return _SystemUiProvider(Material(
-              color: App.isLinux ? Colors.transparent : null,
-              child: widget,
+              color: App.isLinux || hasAppBackground()
+                  ? Colors.transparent
+                  : null,
+              child: content,
             ));
           }
           throw ('widget is null');
