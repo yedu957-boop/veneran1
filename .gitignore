@@ -47,3 +47,10 @@ add_translation.py
 
 */*/generated_*
 */*/Generated*
+
+# 签名密钥（绝不入库）
+key.properties
+*.jks
+*.keystore
+android/keystore.jks
+android/key.properties

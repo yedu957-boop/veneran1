@@ -1,0 +1,73 @@
+name: Build Custom APK
+
+on:
+  push:
+    branches: [ custom/v1.7 ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          channel: stable
+          cache: true
+
+      - name: Restore signing config
+        env:
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          ANDROID_KEY_PROPERTIES: ${{ secrets.ANDROID_KEY_PROPERTIES }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE" ]; then
+            echo "::error::缺少仓库 Secret: ANDROID_KEYSTORE (keystore.jks 的 base64)"
+            exit 1
+          fi
+          if [ -z "$ANDROID_KEY_PROPERTIES" ]; then
+            echo "::error::缺少仓库 Secret: ANDROID_KEY_PROPERTIES (key.properties 全文)"
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE" | base64 --decode > android/keystore.jks
+          printf '%s\n' "$ANDROID_KEY_PROPERTIES" > android/key.properties
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Collect artifacts
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | cut -d':' -f2 | tr -d ' ')
+          mkdir -p out
+          cp build/app/outputs/flutter-apk/app-release.apk "out/venera-custom-${VERSION}.apk"
+          sha256sum out/*.apk | tee out/SHA256SUMS.txt
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: venera-custom-${{ env.VERSION }}
+          path: out/*
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
+          generate_release_notes: true
