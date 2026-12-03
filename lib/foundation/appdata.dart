@@ -218,6 +218,7 @@ class Settings with ChangeNotifier {
     'sni': true,
     'autoAddLanguageFilter': 'none', // none, chinese, english, japanese
     'comicSourceListUrl': _defaultSourceListUrl,
+    'comicSourceRepositories': defaultSourceRepositories(),
     'preloadImageCount': 4,
     'followUpdatesFolder': null,
     'initialPage': '0',
@@ -369,3 +370,23 @@ async function processImage(image, cid, eid, page, sourceKey) {
 
 const _defaultSourceListUrl =
     "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/index.json";
+
+/// Default repositories used to discover comic sources.
+/// Returns a fresh growable list every call, so callers may mutate it freely.
+List<Map<String, dynamic>> defaultSourceRepositories() => [
+  {
+    "name": "Official",
+    "url":
+        "https://cdn.jsdelivr.net/gh/venera-app/venera-configs@main/index.json",
+  },
+  {
+    "name": "EZvenera",
+    "url":
+        "https://cdn.jsdelivr.net/gh/WEP-56/EZvenera-config@main/index.json",
+  },
+  {
+    "name": "venera-manga-sources",
+    "url":
+        "https://raw.githubusercontent.com/zhimouzhou/venera-manga-sources/main/index.json",
+  },
+];

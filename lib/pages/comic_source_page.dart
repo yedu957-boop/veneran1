@@ -74,14 +74,67 @@ class ComicSourcePage extends StatelessWidget {
       return 0;
     }
     var dio = AppDio();
-    var res = await dio.get<String>(appdata.settings['comicSourceListUrl']);
-    if (res.statusCode != 200) {
-      return -1;
+    var urls = <String>[];
+    var raw = appdata.settings['comicSourceRepositories'];
+    if (raw is List) {
+      for (var e in raw) {
+        if (e is Map) {
+          var u = e["url"]?.toString().trim() ?? "";
+          if (u.isNotEmpty && !urls.contains(u)) {
+            urls.add(u);
+          }
+        } else if (e is String) {
+          var u = e.trim();
+          if (u.isNotEmpty && !urls.contains(u)) {
+            urls.add(u);
+          }
+        }
+      }
     }
-    var list = jsonDecode(res.data!) as List;
+    if (urls.isEmpty) {
+      var legacy = appdata.settings['comicSourceListUrl']?.toString() ?? "";
+      if (legacy.isNotEmpty) {
+        urls.add(legacy);
+      }
+      for (var e in defaultSourceRepositories()) {
+        var u = e["url"]!.toString();
+        if (!urls.contains(u)) {
+          urls.add(u);
+        }
+      }
+    }
     var versions = <String, String>{};
-    for (var source in list) {
-      versions[source['key']] = source['version'];
+    for (var url in urls) {
+      try {
+        var res = await dio.get<String>(
+          url,
+          options: Options(
+            responseType: ResponseType.plain,
+            headers: {"cache-time": "no"},
+          ),
+        );
+        if (res.statusCode != 200) {
+          continue;
+        }
+        var list = jsonDecode(res.data!);
+        if (list is! List) {
+          continue;
+        }
+        for (var source in list) {
+          if (source is! Map) {
+            continue;
+          }
+          var key = source['key']?.toString();
+          if (key != null && key.isNotEmpty && !versions.containsKey(key)) {
+            versions[key] = source['version']?.toString() ?? "";
+          }
+        }
+      } catch (e, s) {
+        Log.error("Check comic source update", "$e\n$s");
+      }
+    }
+    if (versions.isEmpty) {
+      return -1;
     }
     var shouldUpdate = <String>[];
     for (var source in ComicSource.all()) {
@@ -328,6 +381,34 @@ class _BodyState extends State<_Body> {
   }
 }
 
+class _RepoEntry {
+  _RepoEntry(this.name, this.url);
+
+  final String name;
+  final String url;
+
+  Map<String, dynamic> toJson() => {"name": name, "url": url};
+
+  static _RepoEntry? fromJson(dynamic e) {
+    if (e is Map) {
+      var url = e["url"]?.toString().trim() ?? "";
+      if (url.isEmpty) {
+        return null;
+      }
+      var name = e["name"]?.toString().trim() ?? "";
+      return _RepoEntry(name.isEmpty ? url : name, url);
+    }
+    if (e is String) {
+      var url = e.trim();
+      if (url.isEmpty) {
+        return null;
+      }
+      return _RepoEntry(url, url);
+    }
+    return null;
+  }
+}
+
 class _ComicSourceList extends StatefulWidget {
   const _ComicSourceList(this.onAdd);
 
@@ -338,57 +419,163 @@ class _ComicSourceList extends StatefulWidget {
 }
 
 class _ComicSourceListState extends State<_ComicSourceList> {
-  List? json;
-  bool changed = false;
-  var controller = TextEditingController();
-
-  void load() async {
-    if (json != null) {
-      setState(() {
-        json = null;
-      });
-    }
-    if (controller.text.isEmpty) {
-      setState(() {
-        json = [];
-      });
-      return;
-    }
-    var dio = AppDio();
-    try {
-      var res = await dio.get<String>(controller.text);
-      if (res.statusCode != 200) {
-        throw "error";
-      }
-      if (mounted) {
-        setState(() {
-          json = jsonDecode(res.data!);
-        });
-      }
-    } catch (e) {
-      context.showMessage(message: "Network error".tl);
-      if (mounted) {
-        setState(() {
-          json = [];
-        });
-      }
-    }
-  }
+  List<_RepoEntry> repos = [];
+  List<Map<String, dynamic>>? entries;
+  bool loading = true;
 
   @override
   void initState() {
     super.initState();
-    controller.text = appdata.settings['comicSourceListUrl'];
-    load();
+    repos = _readRepos();
+    _loadAll();
   }
 
-  @override
-  void dispose() {
-    super.dispose();
-    if (changed) {
-      appdata.settings['comicSourceListUrl'] = controller.text;
-      appdata.saveData();
+  List<_RepoEntry> _readRepos() {
+    var result = <_RepoEntry>[];
+    var raw = appdata.settings['comicSourceRepositories'];
+    if (raw is List) {
+      for (var e in raw) {
+        var repo = _RepoEntry.fromJson(e);
+        if (repo != null && !result.any((x) => x.url == repo.url)) {
+          result.add(repo);
+        }
+      }
     }
+    if (result.isEmpty) {
+      var legacy = appdata.settings['comicSourceListUrl']?.toString() ?? "";
+      for (var e in defaultSourceRepositories()) {
+        result.add(_RepoEntry(e["name"]!, e["url"]!));
+      }
+      if (legacy.isNotEmpty && !result.any((x) => x.url == legacy)) {
+        result.insert(0, _RepoEntry(legacy, legacy));
+      }
+    }
+    return result;
+  }
+
+  void _saveRepos() {
+    appdata.settings['comicSourceRepositories'] =
+        repos.map((e) => e.toJson()).toList();
+    if (repos.isNotEmpty) {
+      appdata.settings['comicSourceListUrl'] = repos.first.url;
+    }
+    appdata.saveData();
+  }
+
+  Future<void> _loadAll() async {
+    if (repos.isEmpty) {
+      setState(() {
+        entries = [];
+        loading = false;
+      });
+      return;
+    }
+    setState(() {
+      loading = true;
+      entries = null;
+    });
+    var dio = AppDio();
+    var merged = <Map<String, dynamic>>[];
+    var seen = <String>{};
+    for (var repo in repos) {
+      try {
+        var res = await dio.get<String>(
+          repo.url,
+          options: Options(
+            responseType: ResponseType.plain,
+            headers: {"cache-time": "no"},
+          ),
+        );
+        if (res.statusCode != 200) {
+          continue;
+        }
+        var data = jsonDecode(res.data!);
+        if (data is! List) {
+          continue;
+        }
+        for (var item in data) {
+          if (item is! Map) {
+            continue;
+          }
+          var map = Map<String, dynamic>.from(item);
+          var key = map["key"]?.toString() ?? map["fileName"]?.toString() ?? "";
+          if (key.isEmpty || !seen.add(key)) {
+            continue;
+          }
+          map["_repoName"] = repo.name;
+          map["_repoUrl"] = repo.url;
+          merged.add(map);
+        }
+      } catch (e, s) {
+        Log.error("Load comic source repository", "$e\n$s");
+      }
+    }
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      entries = merged;
+      loading = false;
+    });
+  }
+
+  Future<void> _addRepo() async {
+    var nameController = TextEditingController();
+    var urlController = TextEditingController();
+    await showDialog(
+      context: context,
+      builder: (context) {
+        return ContentDialog(
+          title: "Add repository".tl,
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: nameController,
+                decoration: InputDecoration(labelText: "Name".tl),
+              ).paddingHorizontal(16),
+              TextField(
+                controller: urlController,
+                decoration: InputDecoration(
+                  labelText: "Index URL".tl,
+                  hintText: "https://.../index.json",
+                ),
+              ).paddingHorizontal(16).paddingTop(8),
+              Text(
+                "The URL should point to a 'index.json' file".tl,
+              ).paddingLeft(16).paddingTop(8),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text("Cancel".tl),
+            ),
+            Button.filled(
+              onPressed: () => Navigator.pop(context),
+              child: Text("Add".tl),
+            ),
+          ],
+        );
+      },
+    );
+    var url = urlController.text.trim();
+    if (url.isEmpty) {
+      return;
+    }
+    if (!url.isURL) {
+      if (mounted) {
+        context.showMessage(message: "Invalid url".tl);
+      }
+      return;
+    }
+    var name = nameController.text.trim();
+    setState(() {
+      repos.add(_RepoEntry(name.isEmpty ? url : name, url));
+    });
+    _saveRepos();
+    _loadAll();
   }
 
   @override
@@ -399,116 +586,137 @@ class _ComicSourceListState extends State<_ComicSourceList> {
   Widget buildBody() {
     var currentKey = ComicSource.all().map((e) => e.key).toList();
 
-    return ListView.builder(
-      itemCount: (json?.length ?? 1) + 1,
-      itemBuilder: (context, index) {
-        if (index == 0) {
-          return Container(
-            margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: Theme.of(context).colorScheme.outlineVariant,
-                width: 0.6,
-              ),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ListTile(
-                  leading: Icon(Icons.source_outlined),
-                  title: Text("Repo URL".tl),
-                ),
-                TextField(
-                  controller: controller,
-                  decoration: InputDecoration(
-                    hintText: "URL",
-                    border: const UnderlineInputBorder(),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-                  ),
-                  onChanged: (value) {
-                    changed = true;
-                  },
-                ).paddingHorizontal(16).paddingBottom(8),
-                Text(
-                  "The URL should point to a 'index.json' file".tl,
-                ).paddingLeft(16),
-                Text(
-                  "Do not report any issues related to sources to App repo.".tl,
-                ).paddingLeft(16),
-                const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    TextButton(
-                      onPressed: () {
-                        launchUrlString(
-                          "https://github.com/venera-app/venera/blob/master/doc/comic_source.md",
-                        );
-                      },
-                      child: Text("Help".tl),
-                    ),
-                    FilledButton.tonal(
-                      onPressed: load,
-                      child: Text("Refresh".tl),
-                    ),
-                    const SizedBox(width: 16),
-                  ],
-                ),
-                const SizedBox(height: 16),
-              ],
-            ),
-          );
-        }
-
-        if (index == 1 && json == null) {
-          return Center(
+    return ListView(
+      children: [
+        _buildRepoCard(),
+        ...repos.map(_buildRepoRow),
+        if (loading)
+          Center(
             child: CircularProgressIndicator(
               strokeWidth: 2,
             ).fixWidth(24).fixHeight(24),
-          );
-        }
+          ).paddingTop(24)
+        else if (entries == null || entries!.isEmpty)
+          Text(
+            "No source found, check the repository url".tl,
+          ).paddingLeft(16).paddingTop(12)
+        else
+          ...entries!.map((e) => _buildSourceTile(e, currentKey)),
+        const SizedBox(height: 24),
+      ],
+    );
+  }
 
-        index--;
-
-        var key = json![index]["key"];
-        var action = currentKey.contains(key)
-            ? const Icon(Icons.check, size: 20).paddingRight(8)
-            : Button.filled(
+  Widget _buildRepoCard() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: Theme.of(context).colorScheme.outlineVariant,
+          width: 0.6,
+        ),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ListTile(
+            leading: const Icon(Icons.source_outlined),
+            title: Text("Repositories".tl),
+            subtitle: Text("${repos.length}".tl),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButton(
+                onPressed: () => launchUrlString(
+                  "https://github.com/venera-app/venera/blob/master/doc/comic_source.md",
+                ),
+                child: Text("Help".tl),
+              ),
+              TextButton(
+                onPressed: _addRepo,
                 child: Text("Add".tl),
-                onPressed: () async {
-                  var fileName = json![index]["fileName"];
-                  var url = json![index]["url"];
-                  if (url == null || !(url.toString()).isURL) {
-                    var listUrl =
-                        appdata.settings['comicSourceListUrl'] as String;
-                    if (listUrl
-                        .replaceFirst("https://", "")
-                        .replaceFirst("http://", "")
-                        .contains("/")) {
-                      url =
-                          listUrl.substring(0, listUrl.lastIndexOf("/") + 1) +
-                          fileName;
-                    } else {
-                      url = '$listUrl/$fileName';
-                    }
-                  }
-                  await widget.onAdd(url);
-                  setState(() {});
-                },
-              ).fixHeight(32);
+              ),
+              FilledButton.tonal(
+                onPressed: _loadAll,
+                child: Text("Refresh".tl),
+              ),
+              const SizedBox(width: 16),
+            ],
+          ),
+          const SizedBox(height: 8),
+        ],
+      ),
+    );
+  }
 
-        var description = json![index]["version"];
-        if (json![index]["description"] != null) {
-          description = "$description\n${json![index]["description"]}";
-        }
+  Widget _buildRepoRow(_RepoEntry repo) {
+    return ListTile(
+      dense: true,
+      leading: const Icon(Icons.folder_open_outlined, size: 20),
+      title: Text(repo.name),
+      subtitle: Text(
+        repo.url,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+      trailing: IconButton(
+        icon: const Icon(Icons.delete_outline, size: 20),
+        onPressed: () {
+          setState(() {
+            repos.remove(repo);
+          });
+          _saveRepos();
+          _loadAll();
+        },
+      ),
+    );
+  }
 
-        return ListTile(
-          title: Text(json![index]["name"]),
-          subtitle: Text(description),
-          trailing: action,
-        );
-      },
+  Widget _buildSourceTile(
+    Map<String, dynamic> entry,
+    List<String> installedKeys,
+  ) {
+    var key = entry["key"]?.toString() ?? entry["fileName"]?.toString() ?? "";
+    var installed = installedKeys.contains(key);
+    var info = <String>[];
+    if (entry["version"] != null) {
+      info.add(entry["version"].toString());
+    }
+    if (entry["description"] != null) {
+      info.add(entry["description"].toString());
+    }
+    info.add("@${entry["_repoName"]}");
+    var action = installed
+        ? const Icon(Icons.check, size: 20).paddingRight(8)
+        : Button.filled(
+            child: Text("Add".tl),
+            onPressed: () async {
+              var fileName = entry["fileName"]?.toString() ?? "";
+              var url = entry["url"]?.toString();
+              if (url == null || !url.isURL) {
+                var listUrl = entry["_repoUrl"].toString();
+                if (listUrl
+                    .replaceFirst("https://", "")
+                    .replaceFirst("http://", "")
+                    .contains("/")) {
+                  url = listUrl.substring(0, listUrl.lastIndexOf("/") + 1) +
+                      fileName;
+                } else {
+                  url = '$listUrl/$fileName';
+                }
+              }
+              await widget.onAdd(url!);
+              if (mounted) {
+                setState(() {});
+              }
+            },
+          ).fixHeight(32);
+    return ListTile(
+      title: Text(entry["name"]?.toString() ?? key),
+      subtitle: Text(info.join("\n")),
+      trailing: action,
     );
   }
 }
