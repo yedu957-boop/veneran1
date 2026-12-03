@@ -707,7 +707,7 @@ class _ComicSourceListState extends State<_ComicSourceList> {
                   url = '$listUrl/$fileName';
                 }
               }
-              await widget.onAdd(url!);
+              await widget.onAdd(url);
               if (mounted) {
                 setState(() {});
               }
