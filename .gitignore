@@ -52,5 +52,7 @@ add_translation.py
 key.properties
 *.jks
 *.keystore
+*.p12
 android/keystore.jks
+android/keystore.p12
 android/key.properties
