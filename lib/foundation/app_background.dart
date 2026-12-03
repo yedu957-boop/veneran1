@@ -53,7 +53,7 @@ class AppBackground extends StatelessWidget {
       return child;
     }
     var file = File(appBackgroundPath());
-    var image = Image.file(
+    Widget image = Image.file(
       file,
       fit: BoxFit.cover,
       gaplessPlayback: true,
