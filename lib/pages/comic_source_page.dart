@@ -259,7 +259,7 @@ class _BodyState extends State<_Body> {
   }
 
   void delete(ComicSource source) {
-    _updateUrls.remove(source.key);
+    ComicSourcePage._updateUrls.remove(source.key);
     ComicSourceManager().clearAvailableUpdate(source.key);
     showConfirmDialog(
       context: App.rootContext,
