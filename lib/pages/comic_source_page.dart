@@ -18,11 +18,16 @@ import 'package:venera/utils/translations.dart';
 class ComicSourcePage extends StatelessWidget {
   const ComicSourcePage({super.key});
 
+  /// Download url of the newest available version of each source, as found
+  /// by [checkComicSourceUpdate]. Keyed by source key.
+  static final Map<String, String> _updateUrls = {};
+
   static Future<void> update(
     ComicSource source, [
     bool showLoading = true,
   ]) async {
-    if (!source.url.isURL) {
+    var url = _updateUrls[source.key] ?? source.url;
+    if (!url.isURL) {
       if (showLoading) {
         App.rootContext.showMessage(message: "Invalid url config");
         return;
@@ -42,7 +47,7 @@ class ComicSourcePage extends StatelessWidget {
     }
     try {
       var res = await AppDio().get<String>(
-        source.url,
+        url,
         options: Options(
           responseType: ResponseType.plain,
           headers: {"cache-time": "no"},
@@ -52,9 +57,8 @@ class ComicSourcePage extends StatelessWidget {
       controller?.close();
       await ComicSourceParser().parse(res.data!, source.filePath);
       await io.File(source.filePath).writeAsString(res.data!);
-      if (ComicSourceManager().availableUpdates.containsKey(source.key)) {
-        ComicSourceManager().availableUpdates.remove(source.key);
-      }
+      _updateUrls.remove(source.key);
+      ComicSourceManager().clearAvailableUpdate(source.key);
     } catch (e) {
       if (cancel) return;
       if (showLoading) {
@@ -122,6 +126,7 @@ class ComicSourcePage extends StatelessWidget {
       }
     }
     var versions = <String, String>{};
+    var urls = <String, String>{};
     for (var candidates in repoCandidates) {
       for (var url in candidates) {
         try {
@@ -143,10 +148,35 @@ class ComicSourcePage extends StatelessWidget {
             if (source is! Map) {
               continue;
             }
-            var key = source['key']?.toString();
-            if (key != null && key.isNotEmpty && !versions.containsKey(key)) {
-              versions[key] = source['version']?.toString() ?? "";
+            var key = source['key']?.toString() ??
+                source['fileName']?.toString() ??
+                "";
+            if (key.isEmpty) {
+              continue;
             }
+            var version = source['version']?.toString() ?? "";
+            if (versions.containsKey(key) &&
+                !_ComicSourceListState._versionHigher(
+                  version,
+                  versions[key]!,
+                )) {
+              continue;
+            }
+            var sourceUrl = source['url']?.toString();
+            if (sourceUrl == null || !sourceUrl.isURL) {
+              var fileName = source['fileName']?.toString() ?? "";
+              if (url
+                  .replaceFirst("https://", "")
+                  .replaceFirst("http://", "")
+                  .contains("/")) {
+                sourceUrl =
+                    url.substring(0, url.lastIndexOf("/") + 1) + fileName;
+              } else {
+                sourceUrl = "$url/$fileName";
+              }
+            }
+            versions[key] = version;
+            urls[key] = sourceUrl;
           }
           break;
         } catch (e, s) {
@@ -168,6 +198,9 @@ class ComicSourcePage extends StatelessWidget {
       var updates = <String, String>{};
       for (var key in shouldUpdate) {
         updates[key] = versions[key]!;
+        if (urls[key] != null) {
+          _updateUrls[key] = urls[key]!;
+        }
       }
       ComicSourceManager().updateAvailableUpdates(updates);
     }
@@ -226,6 +259,8 @@ class _BodyState extends State<_Body> {
   }
 
   void delete(ComicSource source) {
+    _updateUrls.remove(source.key);
+    ComicSourceManager().clearAvailableUpdate(source.key);
     showConfirmDialog(
       context: App.rootContext,
       title: "Delete".tl,
@@ -394,8 +429,20 @@ class _BodyState extends State<_Body> {
   }
 
   Future<void> addSource(String js, String fileName) async {
+    var existing = <String, String>{};
+    for (var source in ComicSource.all()) {
+      existing[source.key] = source.filePath;
+    }
     var comicSource = await ComicSourceParser().createAndParse(js, fileName);
+    var oldPath = existing[comicSource.key];
     ComicSourceManager().add(comicSource);
+    if (oldPath != null &&
+        oldPath != comicSource.filePath &&
+        io.File(oldPath).existsSync()) {
+      // Replaced a source with the same key: drop its stale file so it is
+      // not loaded again on the next startup.
+      io.File(oldPath).deleteSync();
+    }
     _addAllPagesWithComicSource(comicSource);
     appdata.saveData();
     App.forceRebuild();
@@ -995,7 +1042,15 @@ class _CheckUpdatesButtonState extends State<_CheckUpdatesButton> {
   }
 
   void showUpdateDialog() async {
-    var text = ComicSourceManager().availableUpdates.entries
+    var entries = ComicSourceManager()
+        .availableUpdates
+        .entries
+        .where((e) => ComicSource.find(e.key) != null)
+        .toList();
+    if (entries.isEmpty) {
+      return;
+    }
+    var text = entries
         .map((e) {
           return "${ComicSource.find(e.key)!.name}: ${e.value}";
         })
@@ -1026,9 +1081,9 @@ class _CheckUpdatesButtonState extends State<_CheckUpdatesButton> {
         withProgress: true,
       );
       int current = 0;
-      int total = ComicSourceManager().availableUpdates.length;
+      int total = entries.length;
       try {
-        var shouldUpdate = ComicSourceManager().availableUpdates.keys.toList();
+        var shouldUpdate = entries.map((e) => e.key).toList();
         for (var key in shouldUpdate) {
           var source = ComicSource.find(key)!;
           await ComicSourcePage.update(source, false);

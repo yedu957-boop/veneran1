@@ -112,16 +112,16 @@ class ComicSourceParser {
     var url = JsEngine().runCode("this['temp'].url");
     if (minAppVersion != null) {
       if (compareSemVer(minAppVersion, App.version.split('-').first)) {
-        throw ComicSourceParseException(
-          "minAppVersion @version is required".tlParams({
-            "version": minAppVersion,
-          }),
+        // Compatibility mode: install anyway and log a warning instead of
+        // refusing sources that declare a newer minAppVersion (e.g. sources
+        // written for Venera-Next). Unsupported optional features are simply
+        // ignored by this older JS layer.
+        Log.warning(
+          "ComicSource",
+          "Source '${_name ?? key}' ($key) declares minAppVersion "
+              "$minAppVersion, current app version ${App.version}; "
+              "loading in compatibility mode.",
         );
-      }
-    }
-    for (var source in ComicSource.all()) {
-      if (source.key == key) {
-        throw ComicSourceParseException("key($key) already exists");
       }
     }
     _key = key;

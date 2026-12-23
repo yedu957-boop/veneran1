@@ -65,7 +65,21 @@ class ComicSourceManager with ChangeNotifier, Init {
             await entity.readAsString(),
             entity.absolute.path,
           );
-          _sources.add(source);
+          var existing = find(source.key);
+          if (existing == null) {
+            _sources.add(source);
+          } else if (compareSemVer(source.version, existing.version)) {
+            // Keep the newer copy when stale duplicate files exist on disk.
+            _sources.remove(existing);
+            _sources.add(source);
+          } else {
+            Log.warning(
+              "ComicSource",
+              "Duplicate source key '${source.key}' at ${entity.path} is "
+                  "older than the installed version (${existing.version} vs "
+                  "${source.version}); skipped.",
+            );
+          }
         } catch (e, s) {
           Log.error("ComicSource", "$e\n$s");
         }
@@ -81,6 +95,7 @@ class ComicSourceManager with ChangeNotifier, Init {
   }
 
   void add(ComicSource source) {
+    _sources.removeWhere((element) => element.key == source.key);
     _sources.add(source);
     notifyListeners();
   }
@@ -98,6 +113,12 @@ class ComicSourceManager with ChangeNotifier, Init {
   void updateAvailableUpdates(Map<String, String> updates) {
     _availableUpdates.addAll(updates);
     notifyListeners();
+  }
+
+  void clearAvailableUpdate(String key) {
+    if (_availableUpdates.remove(key) != null) {
+      notifyListeners();
+    }
   }
 
   Map<String, String> get availableUpdates => Map.from(_availableUpdates);
